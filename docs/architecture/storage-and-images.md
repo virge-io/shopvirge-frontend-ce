@@ -17,6 +17,8 @@ In compose, `docker/seaweedfs/s3.json` defines two identities:
 
 The `seed` service creates the bucket and its CORS rule (so the browser may POST to it) when `S3_ENDPOINT_URL` is set.
 
+The back-office sends uploads with `XMLHttpRequest` to show progress, which makes the browser send a CORS preflight (`OPTIONS`) first. The bucket's CORS rule must allow `POST` from the back-office origin; the demo rule allows any origin.
+
 MinIO was the first choice but no longer publishes container images, so the stack switched to SeaweedFS.
 
 ## Upload

@@ -4,7 +4,7 @@ import { Button } from '@shopvirge-ce/ui/components/button';
 import { cn } from '@shopvirge-ce/ui/lib/utils';
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useId, useRef, useState } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 
 import { useAdmin } from '@/lib/admin-context';
@@ -23,6 +23,7 @@ export function ImageUpload({
   name,
   className,
   aspect = 'square',
+  toolbar,
 }: {
   value: string | null | undefined;
   onChange: (key: string | null) => void;
@@ -31,12 +32,15 @@ export function ImageUpload({
   name?: string;
   className?: string;
   aspect?: 'square' | 'wide';
+  /** Extra controls under the image, e.g. to reorder product images. */
+  toolbar?: ReactNode;
 }) {
   const t = useTranslations('form');
   const { api, imageUrl } = useAdmin();
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   async function upload(file: File) {
     if (file.size > MAX_BYTES) {
@@ -44,8 +48,9 @@ export function ImageUpload({
       return;
     }
     setBusy(true);
+    setProgress(0);
     try {
-      const { key } = await api.images.upload(file, name);
+      const { key } = await api.images.upload(file, name, setProgress);
       onChange(key);
     } catch (err) {
       toast.error(t('uploadFailed'), {
@@ -79,7 +84,25 @@ export function ImageUpload({
           <img src={imageUrl(value, { width: 400 })} alt="" className="size-full object-cover" />
         ) : null}
         {busy ? (
-          <Loader2 className="text-muted-foreground absolute size-6 animate-spin" />
+          <div className="bg-background/70 absolute inset-0 flex flex-col items-center justify-center gap-2 p-4">
+            <Loader2 className="text-muted-foreground size-6 animate-spin" aria-hidden />
+            <div
+              role="progressbar"
+              aria-label={t('uploadProgress', { percent: Math.round(progress * 100) })}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress * 100)}
+              className="bg-muted h-1.5 w-full max-w-40 overflow-hidden rounded-full"
+            >
+              <div
+                className="bg-primary h-full transition-[width]"
+                style={{ width: `${Math.round(progress * 100)}%` }}
+              />
+            </div>
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {Math.round(progress * 100)}%
+            </span>
+          </div>
         ) : (
           <div
             className={cn(
@@ -111,6 +134,7 @@ export function ImageUpload({
           </div>
         )}
       </div>
+      {toolbar}
       <input
         ref={input}
         type="file"

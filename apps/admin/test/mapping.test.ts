@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   emptyProductForm,
   fromFormText,
+  moveImage,
   toProductForm,
   toProductInput,
 } from '../src/components/products/product-form-mapping';
@@ -157,5 +158,23 @@ describe('duplicateProductName', () => {
     expect(duplicateProductName(new ShopApiError("duplicate product name 'x'", 400))).toBeNull();
     expect(duplicateProductName(new Error('boom'))).toBeNull();
     expect(duplicateProductName(null)).toBeNull();
+  });
+});
+
+describe('moveImage', () => {
+  const images = ['a', 'b', 'c', null, null, null];
+
+  it('makes an image the main image and shifts the others', () => {
+    expect(moveImage(images, 2, 0)).toEqual(['c', 'a', 'b', null, null, null]);
+  });
+
+  it('moves an image one slot left or right', () => {
+    expect(moveImage(images, 1, 0)).toEqual(['b', 'a', 'c', null, null, null]);
+    expect(moveImage(images, 1, 2)).toEqual(['a', 'c', 'b', null, null, null]);
+  });
+
+  it('ignores moves outside the slots', () => {
+    expect(moveImage(images, 0, -1)).toEqual(images);
+    expect(moveImage(images, 5, 6)).toEqual(images);
   });
 });

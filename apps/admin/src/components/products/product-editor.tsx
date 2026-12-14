@@ -22,7 +22,7 @@ import { Label } from '@shopvirge-ce/ui/components/label';
 import { Switch } from '@shopvirge-ce/ui/components/switch';
 import { Toggle } from '@shopvirge-ce/ui/components/toggle';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ExternalLink, Loader2, Save, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Loader2, Save, Star, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -60,6 +60,7 @@ import { useAdmin } from '@/lib/admin-context';
 import {
   emptyProductForm,
   IMAGE_SLOTS,
+  moveImage,
   toProductForm,
   toProductInput,
 } from './product-form-mapping';
@@ -257,6 +258,21 @@ function ProductFormView({
                             value={field.value ?? null}
                             onChange={(key) => field.onChange(key)}
                             name={productName || 'product'}
+                            toolbar={
+                              field.value ? (
+                                <ImageOrderControls
+                                  index={i}
+                                  last={IMAGE_SLOTS - 1}
+                                  onMove={(to) =>
+                                    form.setValue(
+                                      'images',
+                                      moveImage(form.getValues('images') ?? [], i, to),
+                                      { shouldDirty: true },
+                                    )
+                                  }
+                                />
+                              ) : null
+                            }
                           />
                         )}
                       />
@@ -491,5 +507,60 @@ function AttributePicker({ control }: { control: Control<FormInput, unknown, Pro
         />
       </CardContent>
     </Card>
+  );
+}
+
+/** Keyboard- and touch-friendly controls to reorder product images (BF-31). */
+function ImageOrderControls({
+  index,
+  last,
+  onMove,
+}: {
+  index: number;
+  last: number;
+  onMove: (to: number) => void;
+}) {
+  const t = useTranslations('products');
+  const n = index + 1;
+  return (
+    <div className="flex justify-center gap-1">
+      {index > 0 ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-7"
+          onClick={() => onMove(0)}
+          aria-label={t('makeMainImage', { n })}
+          title={t('makeMainImage', { n })}
+        >
+          <Star />
+        </Button>
+      ) : null}
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className="size-7"
+        disabled={index === 0}
+        onClick={() => onMove(index - 1)}
+        aria-label={t('moveImageEarlier', { n })}
+        title={t('moveImageEarlier', { n })}
+      >
+        <ArrowLeft className="rtl:rotate-180" />
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className="size-7"
+        disabled={index === last}
+        onClick={() => onMove(index + 1)}
+        aria-label={t('moveImageLater', { n })}
+        title={t('moveImageLater', { n })}
+      >
+        <ArrowRight className="rtl:rotate-180" />
+      </Button>
+    </div>
   );
 }

@@ -117,7 +117,8 @@
     "uploadFailed": "Uploaden van de afbeelding is mislukt",
     "replaceImage": "Afbeelding vervangen",
     "uploadImage": "Afbeelding uploaden",
-    "removeImage": "Afbeelding verwijderen"
+    "removeImage": "Afbeelding verwijderen",
+    "uploadProgress": "Afbeelding uploaden: {percent}%"
   },
   "products": {
     "title": "Producten",
@@ -156,6 +157,9 @@
     "imagesDescription": "Maximaal 6 afbeeldingen. De eerste wordt gebruikt in overzichten en bij delen.",
     "mainImage": "Hoofdafbeelding",
     "imageN": "Afbeelding {n}",
+    "makeMainImage": "Afbeelding {n} hoofdafbeelding maken",
+    "moveImageEarlier": "Afbeelding {n} naar voren",
+    "moveImageLater": "Afbeelding {n} naar achteren",
     "pricing": "Prijzen",
     "pricingDescription": "Prijzen worden exclusief btw opgeslagen; de winkel toont ze inclusief btw.",
     "enterInclVat": "Invoeren incl. btw",

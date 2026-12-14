@@ -109,3 +109,19 @@ export function toProductInput(form: ProductForm): ProductInput {
     images: Array.from({ length: IMAGE_SLOTS }, (_, i) => images[i] ?? null),
   };
 }
+
+/**
+ * Moves the image in slot `from` to slot `to`, shifting the slots in between (BF-31). Slot 0 is
+ * the main image, so `moveImage(images, i, 0)` makes image `i` the main one.
+ */
+export function moveImage(
+  images: readonly (string | null)[],
+  from: number,
+  to: number,
+): (string | null)[] {
+  const next = [...images];
+  if (from === to || from < 0 || to < 0 || from >= next.length || to >= next.length) return next;
+  const [moved] = next.splice(from, 1);
+  next.splice(to, 0, moved ?? null);
+  return next;
+}

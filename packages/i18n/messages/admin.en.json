@@ -117,7 +117,8 @@
     "uploadFailed": "Uploading the image failed",
     "replaceImage": "Replace image",
     "uploadImage": "Upload image",
-    "removeImage": "Remove image"
+    "removeImage": "Remove image",
+    "uploadProgress": "Uploading image: {percent}%"
   },
   "products": {
     "title": "Products",
@@ -156,6 +157,9 @@
     "imagesDescription": "Up to 6 images. The first one is used in listings and when sharing.",
     "mainImage": "Main image",
     "imageN": "Image {n}",
+    "makeMainImage": "Make image {n} the main image",
+    "moveImageEarlier": "Move image {n} earlier",
+    "moveImageLater": "Move image {n} later",
     "pricing": "Pricing",
     "pricingDescription": "Prices are stored excluding VAT; the shop shows them including VAT.",
     "enterInclVat": "Enter incl. VAT",

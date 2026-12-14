@@ -466,8 +466,15 @@ export interface AdminApi {
     revoke(id: string): Promise<void>;
   };
   images: {
-    /** Uploads a file through a presigned S3 POST and returns the stored key. */
-    upload(file: File, name?: string): Promise<UploadedImage>;
+    /**
+     * Uploads a file through a presigned S3 POST and returns the stored key. `onProgress` gets
+     * the uploaded fraction (0–1) while the file is sent.
+     */
+    upload(
+      file: File,
+      name?: string,
+      onProgress?: (fraction: number) => void,
+    ): Promise<UploadedImage>;
   };
 }
 
@@ -819,7 +826,7 @@ export function createAdminApi(config: ShopApiConfig): AdminApi {
     },
 
     images: {
-      upload: async (file, name) => {
+      upload: async (file, name, onProgress) => {
         const ext = file.name.includes('.') ? file.name.split('.').pop() : 'jpg';
         const base = slugify(name ?? file.name.replace(/\.[^.]+$/, '')) || 'image';
         const imageName = `${base}-${Date.now().toString(36)}.${ext}`;
@@ -831,10 +838,34 @@ export function createAdminApi(config: ShopApiConfig): AdminApi {
         const form = new FormData();
         for (const [k, v] of Object.entries(signed.fields)) form.append(k, v);
         form.append('file', file);
-        const res = await fetch(signed.url, { method: 'POST', body: form });
-        if (!res.ok) throw new ShopApiError(`Image upload failed (${res.status})`, res.status);
+        const status = await postForm(signed.url, form, onProgress);
+        if (status < 200 || status >= 300)
+          throw new ShopApiError(`Image upload failed (${status})`, status);
         return { key: signed.fields.key ?? `${shopId}/${imageName}` };
       },
     },
   };
+}
+
+/**
+ * POSTs a form and resolves with the HTTP status. Uses XMLHttpRequest when progress is wanted,
+ * because fetch cannot report upload progress.
+ */
+function postForm(
+  url: string,
+  body: FormData,
+  onProgress?: (fraction: number) => void,
+): Promise<number> {
+  if (!onProgress || typeof XMLHttpRequest === 'undefined')
+    return fetch(url, { method: 'POST', body }).then((r) => r.status);
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && e.total > 0) onProgress(e.loaded / e.total);
+    };
+    xhr.onload = () => resolve(xhr.status);
+    xhr.onerror = () => reject(new ShopApiError('Image upload failed (network error)', 0));
+    xhr.send(body);
+  });
 }
