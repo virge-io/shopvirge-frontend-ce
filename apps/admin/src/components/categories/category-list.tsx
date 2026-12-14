@@ -37,6 +37,7 @@ import {
   useShopLanguages,
 } from '@/hooks/queries';
 import { useAdmin } from '@/lib/admin-context';
+import { RevisionHistoryDialog } from '@/components/revisions/revision-history-dialog';
 
 type FormInput = z.input<typeof categoryFormSchema>;
 
@@ -112,7 +113,7 @@ export function CategoryList() {
                   <TableHead className="w-14" />
                   <TableHead>{t('name')}</TableHead>
                   <TableHead className="text-end">{t('products')}</TableHead>
-                  <TableHead className="w-28" />
+                  <TableHead className="w-36" />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -187,6 +188,11 @@ export function CategoryList() {
                           >
                             <Pencil />
                           </Button>
+                          <RevisionHistoryDialog
+                            entityType="category"
+                            entityId={c.id}
+                            name={c.name.main}
+                          />
                           <ConfirmDialog
                             trigger={
                               <Button

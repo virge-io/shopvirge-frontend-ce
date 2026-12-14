@@ -19,6 +19,7 @@ import { FormDialog } from '@/components/form/form-dialog';
 import { fromFormText } from '@/components/products/product-form-mapping';
 import { qk, useAdminMutation, useShopLanguages, useTags } from '@/hooks/queries';
 import { useAdmin } from '@/lib/admin-context';
+import { RevisionHistoryDialog } from '@/components/revisions/revision-history-dialog';
 
 type FormInput = z.input<typeof tagFormSchema>;
 
@@ -66,7 +67,7 @@ export function TagList() {
         header: '',
         enableSorting: false,
         enableHiding: false,
-        meta: { className: 'w-24' },
+        meta: { className: 'w-32' },
         cell: ({ row }) => (
           <div className="flex justify-end gap-1">
             <Button
@@ -78,6 +79,11 @@ export function TagList() {
             >
               <Pencil />
             </Button>
+            <RevisionHistoryDialog
+              entityType="tag"
+              entityId={row.original.id}
+              name={row.original.name.main}
+            />
             <ConfirmDialog
               trigger={
                 <Button variant="ghost" size="icon" className="size-8" aria-label={tc('delete')}>

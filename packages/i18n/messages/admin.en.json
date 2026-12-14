@@ -291,6 +291,7 @@
   },
   "revisions": {
     "history": "History",
+    "historyOf": "History of {name}",
     "historyDescription": "Every change is kept. Compare versions or go back to an earlier one.",
     "noHistory": "No changes recorded yet.",
     "changes": "Changes",

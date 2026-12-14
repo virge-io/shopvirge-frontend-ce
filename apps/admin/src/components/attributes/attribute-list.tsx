@@ -28,6 +28,7 @@ import { FormDialog } from '@/components/form/form-dialog';
 import { fromFormText } from '@/components/products/product-form-mapping';
 import { qk, useAdminMutation, useAttributes, useShopLanguages } from '@/hooks/queries';
 import { useAdmin } from '@/lib/admin-context';
+import { RevisionHistoryDialog } from '@/components/revisions/revision-history-dialog';
 
 type FormInput = z.input<typeof attributeFormSchema>;
 
@@ -95,6 +96,11 @@ export function AttributeList() {
                     >
                       <Pencil />
                     </Button>
+                    <RevisionHistoryDialog
+                      entityType="attribute"
+                      entityId={attr.id}
+                      name={attr.name.main}
+                    />
                     <ConfirmDialog
                       trigger={
                         <Button

@@ -53,9 +53,12 @@ export function useRestoreFeedback() {
 export function RevisionHistory({
   entityType,
   entityId,
+  plain = false,
 }: {
   entityType: RevisionEntityType;
   entityId: string;
+  /** Without the card and its heading, e.g. inside a dialog that has its own title. */
+  plain?: boolean;
 }) {
   const t = useTranslations('revisions');
   const { api } = useAdmin();
@@ -80,55 +83,59 @@ export function RevisionHistory({
 
   const list = [...(revisions.data ?? [])].sort((a, b) => b.revisionNo - a.revisionNo);
 
+  const body = (
+    <>
+      {revisions.error ? (
+        <ErrorState error={revisions.error} onRetry={() => revisions.refetch()} />
+      ) : null}
+      {revisions.isPending ? (
+        <LoadingRows rows={3} />
+      ) : list.length === 0 ? (
+        <p className="text-muted-foreground text-sm">{t('noHistory')}</p>
+      ) : (
+        <ol className="divide-y">
+          {list.map((rev, i) => (
+            <li key={rev.id} className="flex flex-wrap items-center gap-2 py-2">
+              <span className="text-muted-foreground w-10 font-mono text-sm">
+                #{rev.revisionNo}
+              </span>
+              <Badge variant="outline">
+                {t(
+                  `action.${(['create', 'update', 'delete', 'restore', 'baseline'] as const).find((a) => a === rev.action) ?? 'update'}`,
+                )}
+              </Badge>
+              <span className="min-w-0 flex-1 truncate text-sm">
+                {actor(rev.createdBy)} · {fmt.dateTime(rev.createdAt)}
+              </span>
+              <RevisionDiffDialog revision={rev} previous={list[i + 1] ?? null} />
+              {i > 0 ? (
+                <ConfirmDialog
+                  trigger={
+                    <Button variant="ghost" size="sm" disabled={restore.isPending}>
+                      <RotateCcw /> {t('restore')}
+                    </Button>
+                  }
+                  title={t('restoreTitle', { no: rev.revisionNo })}
+                  description={t('restoreDescription')}
+                  confirmLabel={t('restore')}
+                  destructive={false}
+                  onConfirm={() => restore.mutate(rev)}
+                />
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+  if (plain) return body;
   return (
     <Card>
       <CardHeader>
         <CardTitle>{t('history')}</CardTitle>
         <CardDescription>{t('historyDescription')}</CardDescription>
       </CardHeader>
-      <CardContent>
-        {revisions.error ? (
-          <ErrorState error={revisions.error} onRetry={() => revisions.refetch()} />
-        ) : null}
-        {revisions.isPending ? (
-          <LoadingRows rows={3} />
-        ) : list.length === 0 ? (
-          <p className="text-muted-foreground text-sm">{t('noHistory')}</p>
-        ) : (
-          <ol className="divide-y">
-            {list.map((rev, i) => (
-              <li key={rev.id} className="flex flex-wrap items-center gap-2 py-2">
-                <span className="text-muted-foreground w-10 font-mono text-sm">
-                  #{rev.revisionNo}
-                </span>
-                <Badge variant="outline">
-                  {t(
-                    `action.${(['create', 'update', 'delete', 'restore', 'baseline'] as const).find((a) => a === rev.action) ?? 'update'}`,
-                  )}
-                </Badge>
-                <span className="min-w-0 flex-1 truncate text-sm">
-                  {actor(rev.createdBy)} · {fmt.dateTime(rev.createdAt)}
-                </span>
-                <RevisionDiffDialog revision={rev} previous={list[i + 1] ?? null} />
-                {i > 0 ? (
-                  <ConfirmDialog
-                    trigger={
-                      <Button variant="ghost" size="sm" disabled={restore.isPending}>
-                        <RotateCcw /> {t('restore')}
-                      </Button>
-                    }
-                    title={t('restoreTitle', { no: rev.revisionNo })}
-                    description={t('restoreDescription')}
-                    confirmLabel={t('restore')}
-                    destructive={false}
-                    onConfirm={() => restore.mutate(rev)}
-                  />
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        )}
-      </CardContent>
+      <CardContent>{body}</CardContent>
     </Card>
   );
 }

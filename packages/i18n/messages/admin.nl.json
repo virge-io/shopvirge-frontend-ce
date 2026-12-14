@@ -291,6 +291,7 @@
   },
   "revisions": {
     "history": "Geschiedenis",
+    "historyOf": "Geschiedenis van {name}",
     "historyDescription": "Elke wijziging wordt bewaard. Vergelijk versies of ga terug naar een eerdere versie.",
     "noHistory": "Nog geen wijzigingen vastgelegd.",
     "changes": "Wijzigingen",
