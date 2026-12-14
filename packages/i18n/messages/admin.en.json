@@ -287,11 +287,7 @@
     "changeStatusDescription": "The customer is not notified automatically.",
     "statusChanged": "Status changed",
     "completedAt": "Completed on {date}",
-    "notes": "Notes",
-    "delete": "Delete order",
-    "deleteTitle": "Delete this order permanently?",
-    "deleteDescription": "Orders cannot be restored. Prefer cancelling an order, so your administration stays complete.",
-    "deleted": "Order deleted"
+    "notes": "Notes"
   },
   "revisions": {
     "history": "History",

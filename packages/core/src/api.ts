@@ -23,7 +23,6 @@ import {
   deleteAttribute,
   deleteAttributeOption,
   deleteCategory,
-  deleteOrdersOrderIdDelete,
   deleteProduct,
   deleteProductToTag,
   deleteTag,
@@ -444,7 +443,6 @@ export interface AdminApi {
     list(params?: OrderListParams): Promise<Order[]>;
     get(id: string): Promise<Order>;
     setStatus(id: string, status: OrderStatus): Promise<void>;
-    remove(id: string): Promise<void>;
   };
   revisions: {
     feed(params?: { entityType?: RevisionEntityType; limit?: number }): Promise<Revision[]>;
@@ -773,9 +771,6 @@ export function createAdminApi(config: ShopApiConfig): AdminApi {
       get: async (id) => toOrder(await call(() => getByIdOrdersIdGet({ id }))),
       setStatus: async (id, status) => {
         await call(() => patchOrdersOrderIdPatch({ orderId: id, requestBody: { status } }));
-      },
-      remove: async (id) => {
-        await call(() => deleteOrdersOrderIdDelete({ orderId: id }));
       },
     },
 

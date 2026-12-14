@@ -287,11 +287,7 @@
     "changeStatusDescription": "De klant krijgt hier niet automatisch bericht van.",
     "statusChanged": "Status gewijzigd",
     "completedAt": "Afgerond op {date}",
-    "notes": "Opmerkingen",
-    "delete": "Bestelling verwijderen",
-    "deleteTitle": "Deze bestelling definitief verwijderen?",
-    "deleteDescription": "Bestellingen kunnen niet worden teruggezet. Annuleer liever, dan blijft je administratie compleet.",
-    "deleted": "Bestelling verwijderd"
+    "notes": "Opmerkingen"
   },
   "revisions": {
     "history": "Geschiedenis",

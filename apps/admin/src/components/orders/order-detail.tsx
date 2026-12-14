@@ -20,9 +20,8 @@ import {
   TableHeader,
   TableRow,
 } from '@shopvirge-ce/ui/components/table';
-import { ArrowLeft, Mail, Trash2 } from 'lucide-react';
+import { ArrowLeft, Mail } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -38,10 +37,8 @@ import { ORDER_STATUSES, OrderStatusBadge } from './order-status-badge';
 /** Order detail with status changes (BF-19, BF-20). */
 export function OrderDetail({ orderId }: { orderId: string }) {
   const t = useTranslations('orders');
-  const tc = useTranslations('common');
-  const router = useRouter();
   const fmt = useFormat();
-  const { api, user } = useAdmin();
+  const { api } = useAdmin();
   const order = useOrder(orderId);
   const [nextStatus, setNextStatus] = useState<OrderStatus | null>(null);
 
@@ -50,12 +47,6 @@ export function OrderDetail({ orderId }: { orderId: string }) {
     invalidate: [qk.order(orderId), qk.allOrders],
     success: t('statusChanged'),
     onSuccess: () => setNextStatus(null),
-  });
-  const remove = useAdminMutation({
-    mutationFn: () => api.orders.remove(orderId),
-    invalidate: [qk.allOrders],
-    success: t('deleted'),
-    onSuccess: () => router.push('/orders'),
   });
 
   const back = (
@@ -236,24 +227,6 @@ export function OrderDetail({ orderId }: { orderId: string }) {
                 <p className="text-muted-foreground font-mono text-xs break-all">{o.id}</p>
               </CardContent>
             </Card>
-
-            {user.isAdmin ? (
-              <ConfirmDialog
-                trigger={
-                  <Button
-                    variant="outline"
-                    className="text-destructive w-full"
-                    disabled={remove.isPending}
-                  >
-                    <Trash2 /> {t('delete')}
-                  </Button>
-                }
-                title={t('deleteTitle')}
-                description={t('deleteDescription')}
-                confirmLabel={tc('delete')}
-                onConfirm={() => remove.mutate(undefined)}
-              />
-            ) : null}
           </div>
         </div>
       </PageBody>
