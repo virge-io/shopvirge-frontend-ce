@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { addLine, cartItemCount, hasMixedPlans, priceCart, setQuantity } from '../src/cart';
+import {
+  addLine,
+  cartItemCount,
+  hasMixedPlans,
+  maxQuantity,
+  priceCart,
+  setQuantity,
+} from '../src/cart';
 import { estimateShipping } from '../src/shipping';
 import { catalogProduct } from './fixtures';
 
@@ -18,6 +25,21 @@ describe('cart', () => {
   it('enforces max one', () => {
     const p = catalogProduct({ id: 'x', maxOne: true });
     expect(addLine([], p, 4, 'onetime', { stockEnabled: false })[0]!.quantity).toBe(1);
+  });
+
+  it('applies both max one and stock (SF-10, SF-17)', () => {
+    const soldOut = catalogProduct({ id: 'x', maxOne: true, stock: 0 });
+    expect(maxQuantity(soldOut, limits)).toBe(0);
+    expect(maxQuantity(soldOut, { stockEnabled: false })).toBe(1);
+    expect(maxQuantity(catalogProduct({ maxOne: true, stock: 5 }), limits)).toBe(1);
+    expect(addLine([], soldOut, 1, 'onetime', limits)).toEqual([]);
+    // A line already in the cart is dropped, not kept at quantity 0.
+    expect(
+      addLine([{ productId: 'x', quantity: 1, plan: 'onetime' }], soldOut, 1, 'onetime', limits),
+    ).toEqual([]);
+    const priced = priceCart([{ productId: 'x', quantity: 1, plan: 'onetime' }], [soldOut], limits);
+    expect(priced.lines).toEqual([]);
+    expect(priced.removed).toEqual([{ productId: 'x', quantity: 1, plan: 'onetime' }]);
   });
 
   it('removes a line when quantity drops to zero', () => {

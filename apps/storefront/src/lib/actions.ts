@@ -2,6 +2,7 @@
 
 import {
   hasMixedPlans,
+  maxQuantity,
   priceCart,
   ShopApiError,
   type CartLine,
@@ -56,22 +57,23 @@ export async function priceCartAction(locale: string, rawLines: CartLine[]): Pro
   const products = await api.cartProducts(slot, [...new Set(lines.map((l) => l.productId))]);
   const limits = { stockEnabled: settings.toggles.stockEnabled };
   const priced = priceCart(lines, products, limits);
-  const view: CartViewLine[] = priced.lines.map((l) => ({
-    productId: l.productId,
-    plan: l.plan,
-    quantity: l.quantity,
-    maxQuantity: l.product.maxOne
-      ? 1
-      : limits.stockEnabled && l.product.stock !== null
-        ? l.product.stock
+  const view: CartViewLine[] = priced.lines.map((l) => {
+    const max = maxQuantity(l.product, limits);
+    return {
+      productId: l.productId,
+      plan: l.plan,
+      quantity: l.quantity,
+      maxQuantity: Number.isFinite(max) ? max : null,
+      name: l.product.name,
+      handle: l.product.handle,
+      slug: l.product.slug,
+      image: l.product.images[0]
+        ? imageUrl(l.product.images[0], { width: 200, height: 200 })
         : null,
-    name: l.product.name,
-    handle: l.product.handle,
-    slug: l.product.slug,
-    image: l.product.images[0] ? imageUrl(l.product.images[0], { width: 200, height: 200 }) : null,
-    unitPrice: l.unitPrice,
-    lineTotal: l.lineTotal,
-  }));
+      unitPrice: l.unitPrice,
+      lineTotal: l.lineTotal,
+    };
+  });
   let quote: OrderQuote | null = null;
   if (priced.lines.length > 0 && !hasMixedPlans(priced.lines)) {
     try {

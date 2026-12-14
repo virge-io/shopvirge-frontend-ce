@@ -18,14 +18,20 @@ export interface CartLimits {
   stockEnabled: boolean;
 }
 
-/** Maximum quantity allowed for a product, or `Infinity`. */
+/**
+ * Maximum quantity allowed for a product, or `Infinity`: the lower of the max-one cap and, with
+ * stock tracking on, the available stock (SF-10, SF-17). Shared by adding to the cart and pricing it.
+ */
 export function maxQuantity(
   product: Pick<CatalogProduct, 'maxOne' | 'stock'>,
   limits: CartLimits,
 ): number {
-  if (product.maxOne) return 1;
-  if (limits.stockEnabled && product.stock !== null) return Math.max(0, product.stock);
-  return Number.POSITIVE_INFINITY;
+  const cap = product.maxOne ? 1 : Number.POSITIVE_INFINITY;
+  const stock =
+    limits.stockEnabled && product.stock !== null
+      ? Math.max(0, product.stock)
+      : Number.POSITIVE_INFINITY;
+  return Math.min(cap, stock);
 }
 
 export function unitPriceFor(product: CatalogProduct, plan: PricePlan): Money | null {
@@ -45,9 +51,9 @@ export function addLine(
   const max = maxQuantity(product, limits);
   const existing = lines.find((l) => l.productId === product.id && l.plan === plan);
   if (existing) {
-    return lines.map((l) =>
-      l === existing ? { ...l, quantity: Math.min(max, l.quantity + quantity) } : l,
-    );
+    const next = Math.min(max, existing.quantity + quantity);
+    if (next <= 0) return lines.filter((l) => l !== existing);
+    return lines.map((l) => (l === existing ? { ...l, quantity: next } : l));
   }
   if (max <= 0) return [...lines];
   return [...lines, { productId: product.id, quantity: Math.min(max, quantity), plan }];
