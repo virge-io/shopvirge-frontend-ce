@@ -1,0 +1,516 @@
+{
+  "nav": {
+    "backOffice": "Back-office",
+    "dashboard": "Dashboard",
+    "products": "Producten",
+    "categories": "Categorieën",
+    "tags": "Tags",
+    "attributes": "Attributen",
+    "orders": "Bestellingen",
+    "settings": "Instellingen",
+    "activity": "Activiteit",
+    "trash": "Prullenbak",
+    "apiKeys": "API-sleutels",
+    "account": "Account",
+    "viewShop": "Bekijk winkel",
+    "signOut": "Uitloggen",
+    "roleAdmin": "Beheerder",
+    "roleMember": "Winkelbeheerder",
+    "group": {
+      "catalogue": "Catalogus",
+      "sales": "Verkoop",
+      "shop": "Winkel"
+    },
+    "locale": {
+      "en": "English",
+      "nl": "Nederlands"
+    }
+  },
+  "auth": {
+    "signInTitle": "Inloggen",
+    "signInDescription": "Log in om je winkel te beheren.",
+    "signIn": "Inloggen",
+    "signOut": "Uitloggen",
+    "sessionExpired": "Je sessie is verlopen. Log opnieuw in.",
+    "signInFailed": "Inloggen mislukt",
+    "signInFailedDescription": "Probeer het opnieuw. Blijft het misgaan, controleer dan de instellingen van de Cognito app client.",
+    "notConfiguredTitle": "Inloggen is nog niet ingesteld",
+    "notConfiguredDescription": "Zet deze omgevingsvariabelen voor je Cognito user pool en herstart de back-office:",
+    "noAccessTitle": "Geen toegang tot deze winkel",
+    "noAccessDescription": "Je bent ingelogd, maar je account is geen lid van deze winkel. Vraag een beheerder je toe te voegen aan de Cognito-groep met het id van de winkel als naam:"
+  },
+  "feedback": {
+    "saved": "Wijzigingen opgeslagen",
+    "deleted": "Naar de prullenbak verplaatst",
+    "restored": "Hersteld",
+    "error": "Dat is niet gelukt"
+  },
+  "table": {
+    "columns": "Kolommen",
+    "showColumns": "Kolommen tonen",
+    "noResults": "Geen resultaten.",
+    "count": "{from}–{to} van {total}",
+    "pageSize": "Rijen per pagina",
+    "perPage": "{count} / pagina",
+    "page": "Pagina {page} van {pages}",
+    "previous": "Vorige pagina",
+    "next": "Volgende pagina"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "openShop": "Open winkel",
+    "products": "Producten",
+    "categories": "Categorieën",
+    "pendingOrders": "Openstaande bestellingen",
+    "checklistTitle": "Checklist voor livegang",
+    "checklistDescription": "Alles wat je winkel nodig heeft voordat klanten kunnen bestellen.",
+    "done": "Klaar",
+    "todo": "Te doen",
+    "fix": "Regelen",
+    "checklist": {
+      "legal-texts": {
+        "title": "Juridische teksten",
+        "description": "Algemene voorwaarden, privacybeleid en retourbeleid zijn ingevuld."
+      },
+      "catalogue": {
+        "title": "Catalogus",
+        "description": "Minstens één categorie en één product."
+      },
+      "payments": {
+        "title": "Betalingen",
+        "description": "Er is een publieke Stripe-sleutel ingesteld voor het afrekenen."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "Er is een Google Analytics measurement id ingesteld (optioneel)."
+      }
+    },
+    "recentOrders": "Recente bestellingen",
+    "recentActivity": "Recente activiteit",
+    "viewAll": "Alles bekijken",
+    "noOrders": "Nog geen bestellingen.",
+    "noActivity": "Nog geen wijzigingen.",
+    "emptyCatalogue": "Je catalogus heeft nog geen producten. Categorieën: {categories}.",
+    "entity": {
+      "product": "Product",
+      "category": "Categorie",
+      "tag": "Tag",
+      "attribute": "Attribuut"
+    }
+  },
+  "tax": {
+    "vat_standard": "Hoog tarief",
+    "vat_lower_1": "Laag tarief 1",
+    "vat_lower_2": "Laag tarief 2",
+    "vat_lower_3": "Laag tarief 3",
+    "vat_special": "Speciaal tarief",
+    "vat_zero": "Nultarief"
+  },
+  "form": {
+    "mainLanguage": "hoofdtaal",
+    "fallbackHint": "Laat leeg om de tekst in de hoofdtaal te tonen.",
+    "enteredInclVat": "Ingevoerd inclusief {rate}% btw",
+    "enteredExVat": "Ingevoerd exclusief btw",
+    "exVatIs": "€ {amount} exclusief btw",
+    "inclVatIs": "€ {amount} inclusief {rate}% btw",
+    "imageTooLarge": "De afbeelding is te groot (max. 10 MB).",
+    "uploadFailed": "Uploaden van de afbeelding is mislukt",
+    "replaceImage": "Afbeelding vervangen",
+    "uploadImage": "Afbeelding uploaden",
+    "removeImage": "Afbeelding verwijderen",
+    "uploadProgress": "Afbeelding uploaden: {percent}%"
+  },
+  "products": {
+    "title": "Producten",
+    "new": "Nieuw product",
+    "edit": "Product bewerken",
+    "newDescription": "Voeg een product toe aan je catalogus.",
+    "editDescription": "Wijzigingen zijn binnen enkele seconden na opslaan zichtbaar in de winkel.",
+    "search": "Producten zoeken",
+    "searchPlaceholder": "Zoek op naam of omschrijving",
+    "idOrSku": "ID of SKU",
+    "allCategories": "Alle categorieën",
+    "allTaxCategories": "Alle btw-tarieven",
+    "priceRange": "Prijs",
+    "modifiedRange": "Gewijzigd",
+    "min": "Min",
+    "max": "Max",
+    "from": "Van",
+    "to": "Tot",
+    "clearFilters": "Filters wissen",
+    "emptyTitle": "Nog geen producten",
+    "emptyDescription": "Maak je eerste product aan, of pas de filters aan.",
+    "name": "Naam",
+    "category": "Categorie",
+    "price": "Prijs",
+    "priceExVat": "Prijs excl. btw",
+    "priceInclVat": "Prijs incl. btw",
+    "taxCategory": "Btw-tarief",
+    "stock": "Voorraad",
+    "flags": "Kenmerken",
+    "modified": "Gewijzigd",
+    "content": "Inhoud",
+    "descriptionShort": "Korte omschrijving",
+    "description": "Omschrijving",
+    "markdownHint": "Je kunt Markdown gebruiken.",
+    "images": "Afbeeldingen",
+    "imagesDescription": "Maximaal 6 afbeeldingen. De eerste wordt gebruikt in overzichten en bij delen.",
+    "mainImage": "Hoofdafbeelding",
+    "imageN": "Afbeelding {n}",
+    "makeMainImage": "Afbeelding {n} hoofdafbeelding maken",
+    "moveImageEarlier": "Afbeelding {n} naar voren",
+    "moveImageLater": "Afbeelding {n} naar achteren",
+    "pricing": "Prijzen",
+    "pricingDescription": "Prijzen worden exclusief btw opgeslagen; de winkel toont ze inclusief btw.",
+    "enterInclVat": "Invoeren incl. btw",
+    "recurringMonthly": "Maandabonnement",
+    "recurringYearly": "Jaarabonnement",
+    "discountedPrice": "Kortingsprijs",
+    "discountFrom": "Korting vanaf",
+    "discountTo": "Korting tot en met",
+    "organisation": "Indeling",
+    "noCategory": "Geen categorie",
+    "sku": "SKU",
+    "skuDescription": "Wordt in product-URL's gebruikt als die is ingevuld.",
+    "tags": "Tags",
+    "noTags": "Er zijn nog geen tags.",
+    "manageTags": "Tags beheren",
+    "availability": "Beschikbaarheid",
+    "stockDescription": "Laat leeg voor onbeperkte voorraad.",
+    "featured": "Uitgelicht",
+    "featuredDescription": "Wordt op de homepage getoond.",
+    "newDescriptionFlag": "Als nieuw gemarkeerd in de winkel.",
+    "shippable": "Moet verzonden worden",
+    "maxOne": "Max. één per bestelling",
+    "maxOneDescription": "Klanten kunnen maar één stuk van dit product bestellen.",
+    "attributes": "Attributen",
+    "attributesDescription": "Klanten kunnen in de winkel op deze waarden filteren.",
+    "noOptions": "Nog geen opties",
+    "viewInShop": "Bekijk in winkel",
+    "deleteTitle": "Dit product verwijderen?",
+    "deleteDescription": "Het product verdwijnt uit de winkel. Je kunt het terugzetten vanuit de prullenbak.",
+    "deleted": "Product naar de prullenbak verplaatst"
+  },
+  "categories": {
+    "title": "Categorieën",
+    "description": "Groepeer producten en bouw de navigatie van de winkel. De volgorde hier is de volgorde in de winkel.",
+    "new": "Nieuwe categorie",
+    "edit": "Categorie bewerken",
+    "order": "Volgorde",
+    "name": "Naam",
+    "products": "Producten",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "emptyTitle": "Nog geen categorieën",
+    "emptyDescription": "Categorieën verschijnen in de navigatie van de winkel.",
+    "deleteTitle": "“{name}” verwijderen?",
+    "deleteDescription": "Je kunt hem terugzetten vanuit de prullenbak.",
+    "deleteWithProducts": "Er {count, plural, one {zit nog # product} other {zitten nog # producten}} in deze categorie. De backend weigert het verwijderen tenzij ze worden losgekoppeld.",
+    "detachProducts": "Producten loskoppelen (ze blijven bestaan, zonder categorie)",
+    "deleted": "Categorie naar de prullenbak verplaatst",
+    "descriptionField": "Omschrijving",
+    "color": "Kleur",
+    "image": "Afbeelding"
+  },
+  "tags": {
+    "title": "Tags",
+    "description": "Labels zoals “Sale” of “Eco”. Klanten kunnen er in de winkel op filteren.",
+    "new": "Nieuwe tag",
+    "edit": "Tag bewerken",
+    "name": "Naam",
+    "key": "Sleutel",
+    "keyDescription": "Technische naam in kleine letters; wordt uit de naam gemaakt als je hem leeg laat.",
+    "emptyTitle": "Nog geen tags",
+    "emptyDescription": "Maak tags aan om producten te labelen en te filteren.",
+    "deleteTitle": "“{name}” verwijderen?",
+    "deleteDescription": "De tag wordt van alle producten verwijderd. Je kunt hem terugzetten vanuit de prullenbak.",
+    "deleted": "Tag naar de prullenbak verplaatst"
+  },
+  "attributes": {
+    "title": "Attributen",
+    "description": "Producteigenschappen met vaste waarden, zoals kleur of maat. Gebruikt voor filters in de winkel.",
+    "new": "Nieuw attribuut",
+    "edit": "Attribuut bewerken",
+    "name": "Naam",
+    "key": "Sleutel",
+    "keyDescription": "Technische naam in kleine letters, bijv. kleur.",
+    "unit": "Eenheid",
+    "unitDescription": "Optioneel, bijv. cm of L.",
+    "emptyTitle": "Nog geen attributen",
+    "emptyDescription": "Maak een attribuut zoals “Kleur” aan en voeg de opties toe.",
+    "deleteTitle": "“{name}” verwijderen?",
+    "deleteDescription": "Het attribuut en de opties worden van alle producten verwijderd. Je kunt het terugzetten vanuit de prullenbak.",
+    "deleted": "Attribuut naar de prullenbak verplaatst",
+    "noOptions": "Nog geen opties.",
+    "newOption": "Nieuwe optie",
+    "addOption": "Toevoegen",
+    "duplicateOption": "Deze optie bestaat al.",
+    "removeOption": "{value} verwijderen"
+  },
+  "orders": {
+    "title": "Bestellingen",
+    "detailTitle": "Bestelling",
+    "orderNumber": "Bestelling #{number}",
+    "all": "Alle",
+    "status": {
+      "pending": "Open",
+      "complete": "Afgerond",
+      "cancelled": "Geannuleerd"
+    },
+    "statusLabel": "Status",
+    "number": "Nummer",
+    "date": "Datum",
+    "customer": "Klant",
+    "items": "Artikelen",
+    "total": "Totaal",
+    "search": "Bestellingen zoeken",
+    "searchPlaceholder": "Bestelnummer of e-mail",
+    "from": "Van",
+    "to": "Tot",
+    "clearFilters": "Filters wissen",
+    "emptyTitle": "Nog geen bestellingen",
+    "emptyDescription": "Bestellingen uit de winkel verschijnen hier.",
+    "backToOrders": "Bestellingen",
+    "product": "Product",
+    "quantity": "Aantal",
+    "price": "Prijs",
+    "lineTotal": "Totaal",
+    "subtotal": "Subtotaal",
+    "shipping": "Verzending",
+    "plan": {
+      "onetime": "Eenmalig",
+      "monthly": "Maandabonnement",
+      "yearly": "Jaarabonnement"
+    },
+    "changeStatus": "Status wijzigen",
+    "changeStatusTitle": "Status wijzigen naar “{status}”?",
+    "changeStatusDescription": "De klant krijgt hier niet automatisch bericht van.",
+    "statusChanged": "Status gewijzigd",
+    "completedAt": "Afgerond op {date}",
+    "notes": "Opmerkingen"
+  },
+  "revisions": {
+    "history": "Geschiedenis",
+    "historyOf": "Geschiedenis van {name}",
+    "historyDescription": "Elke wijziging wordt bewaard. Vergelijk versies of ga terug naar een eerdere versie.",
+    "noHistory": "Nog geen wijzigingen vastgelegd.",
+    "changes": "Wijzigingen",
+    "changesTitle": "Wijzigingen in versie {no}",
+    "comparedWith": "Vergeleken met versie {no}.",
+    "firstRevision": "Dit is de eerste vastgelegde versie.",
+    "noChanges": "Geen verschillen.",
+    "field": "Veld",
+    "before": "Voor",
+    "after": "Na",
+    "restore": "Terugzetten",
+    "restoreTitle": "Versie {no} terugzetten?",
+    "restoreDescription": "De huidige waarden worden vervangen door deze versie. Dat wordt als nieuwe versie vastgelegd, dus je kunt het ongedaan maken.",
+    "restored": "Teruggezet als versie {no}",
+    "restoredWithWarnings": "Teruggezet met waarschuwingen",
+    "nothingToRestore": "Niets terug te zetten: de waarden zijn al gelijk.",
+    "system": "Systeem",
+    "apiKey": "API-sleutel",
+    "user": "Gebruiker",
+    "action": {
+      "create": "Aangemaakt",
+      "update": "Gewijzigd",
+      "delete": "Verwijderd",
+      "restore": "Teruggezet",
+      "baseline": "Beginstand"
+    }
+  },
+  "activity": {
+    "title": "Activiteit",
+    "description": "Alle wijzigingen aan producten, categorieën, tags en attributen.",
+    "trash": "Prullenbak",
+    "when": "Wanneer",
+    "type": "Soort",
+    "name": "Naam",
+    "action": "Actie",
+    "by": "Door",
+    "allTypes": "Alle soorten",
+    "entity": {
+      "product": "Product",
+      "category": "Categorie",
+      "tag": "Tag",
+      "attribute": "Attribuut"
+    },
+    "deletedAt": "Verwijderd",
+    "restore": "Terugzetten",
+    "trashEmptyTitle": "De prullenbak is leeg",
+    "trashEmptyDescription": "Verwijderde producten, categorieën, tags en attributen verschijnen hier.",
+    "trashDescription": "Verwijderde items die je kunt terugzetten."
+  },
+  "apiKeys": {
+    "title": "API-sleutels",
+    "description": "Sleutels voor koppelingen, zoals een ERP, een PIM-synchronisatie of een AI-agent. Een sleutel kan de catalogus en bestellingen van deze winkel beheren.",
+    "new": "Nieuwe API-sleutel",
+    "newDescription": "Geef de sleutel een naam, zodat je later weet wat hem gebruikt.",
+    "name": "Naam",
+    "namePlaceholder": "bijv. ERP-koppeling",
+    "create": "Sleutel aanmaken",
+    "prefix": "Sleutel",
+    "created": "Aangemaakt",
+    "lastUsed": "Laatst gebruikt",
+    "never": "Nooit",
+    "status": "Status",
+    "active": "Actief",
+    "revokedBadge": "Ingetrokken",
+    "revoke": "Intrekken",
+    "revokeTitle": "“{name}” intrekken?",
+    "revokeDescription": "Koppelingen die deze sleutel gebruiken, werken direct niet meer. Dit kan niet ongedaan worden gemaakt.",
+    "revoked": "Sleutel ingetrokken",
+    "emptyTitle": "Geen API-sleutels",
+    "emptyDescription": "Maak een sleutel aan om een ander systeem aan je winkel te koppelen.",
+    "createdTitle": "“{name}” aangemaakt",
+    "createdDescription": "Bewaar de sleutel in de geheime instellingen van je koppeling.",
+    "onceTitle": "Kopieer de sleutel nu",
+    "onceDescription": "Hij wordt maar één keer getoond. Kwijt? Trek hem in en maak een nieuwe aan.",
+    "secret": "API-sleutel",
+    "copy": "Kopiëren",
+    "done": "Ik heb de sleutel bewaard"
+  },
+  "account": {
+    "title": "Account",
+    "profile": "Profiel",
+    "profileDescription": "Beheerd in je Cognito user pool.",
+    "name": "Naam",
+    "email": "E-mail",
+    "role": "Rol",
+    "roleAdmin": "Beheerder",
+    "roleShop": "Winkelbeheerder",
+    "shop": "Winkel",
+    "preferences": "Voorkeuren",
+    "language": "Taal van de interface",
+    "locale": {
+      "en": "English",
+      "nl": "Nederlands"
+    },
+    "theme": "Thema",
+    "themes": {
+      "light": "Licht",
+      "dark": "Donker",
+      "system": "Systeem"
+    },
+    "signOut": "Uitloggen"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "description": "Stel je winkel in. Wijzigingen zijn kort na opslaan live in de winkel.",
+    "sections": "Onderdelen",
+    "saved": "Instellingen opgeslagen",
+    "invalid": "Sommige velden zijn niet geldig. Controleer de gemarkeerde velden.",
+    "duplicateNamesTitle": "Productnamen zijn niet uniek",
+    "duplicateNamesDescription": "Unieke productnamen kunnen alleen aan als elk product een eigen naam heeft. “{name}” wordt door meer dan één product gebruikt: geef ze een andere naam en sla daarna opnieuw op.",
+    "duplicateNamesShow": "Toon deze producten",
+    "section": {
+      "general": {
+        "title": "Algemeen",
+        "description": "Naam, logo en banner van je winkel."
+      },
+      "languages": {
+        "title": "Talen",
+        "description": "De hoofdtaal en maximaal twee extra talen voor je content."
+      },
+      "texts": {
+        "title": "Teksten",
+        "description": "Over ons en de juridische pagina's, per taal."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Getoond in de footer van de winkel en gebruikt in gestructureerde data voor zoekmachines."
+      },
+      "storefront": {
+        "title": "Winkel",
+        "description": "Wat de winkel toont en hoe die zich gedraagt."
+      },
+      "shipping": {
+        "title": "Verzending",
+        "description": "Verzendkosten die bij het afrekenen worden toegevoegd."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "Meet bezoek met Google Analytics."
+      },
+      "payments": {
+        "title": "Betalingen",
+        "description": "Online betalen via Stripe."
+      }
+    },
+    "shopName": "Winkelnaam",
+    "logo": "Logo",
+    "banner": "Banner",
+    "mainLanguage": "Hoofdtaal",
+    "mainLanguageDescription": "Elke tekst moet in deze taal bestaan.",
+    "mainLanguageRequired": "Kies een hoofdtaal.",
+    "extraLanguage": "Extra taal {n}",
+    "chooseLanguage": "Kies een taal",
+    "languageFor": "Taal voor {slot}",
+    "text": {
+      "about": "Over ons",
+      "terms": "Algemene voorwaarden",
+      "privacy_policy": "Privacybeleid",
+      "return_policy": "Retourbeleid"
+    },
+    "markdownHint": "Je kunt Markdown gebruiken.",
+    "legalHint": "Verplicht voordat je de winkel opent. Je kunt Markdown gebruiken.",
+    "company": "Bedrijfsnaam",
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "website": "Website",
+    "address": "Adres",
+    "zipCode": "Postcode",
+    "city": "Plaats",
+    "socials": "Social media",
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "twitter": "X (Twitter)",
+      "linkedin": "LinkedIn",
+      "tiktok": "TikTok"
+    },
+    "toggle": {
+      "show_new_products": {
+        "label": "Nieuwe producten",
+        "description": "Toon een sectie “Nieuw” op de homepage."
+      },
+      "show_featured_products": {
+        "label": "Uitgelichte producten",
+        "description": "Toon uitgelichte producten op de homepage."
+      },
+      "show_categories": {
+        "label": "Categorieën op homepage",
+        "description": "Toon de categorietegels op de homepage."
+      },
+      "show_shop_name": {
+        "label": "Winkelnaam in header",
+        "description": "Toon de naam naast het logo."
+      },
+      "show_nav_categories": {
+        "label": "Categorieën in navigatie",
+        "description": "Toon categorieën in het hoofdmenu."
+      },
+      "enable_stock_on_products": {
+        "label": "Voorraad tonen",
+        "description": "Toon voorraad en blokkeer bestellen als iets uitverkocht is."
+      },
+      "enable_attributes_for_categories": {
+        "label": "Attribuutfilters",
+        "description": "Toon attribuutfilters op categoriepagina's."
+      },
+      "force_unique_product_names": {
+        "label": "Unieke productnamen",
+        "description": "Gebruik de productnaam in URL's in plaats van de SKU. Namen moeten dan uniek zijn."
+      }
+    },
+    "shippingEnabled": "Verzendkosten rekenen",
+    "shippingFee": "Verzendkosten",
+    "freeAbove": "Gratis verzending vanaf",
+    "freeAboveEnabled": "Gratis verzending boven een bestelbedrag",
+    "gaId": "Measurement ID",
+    "gaDescription": "Laat leeg om analytics uit te zetten.",
+    "stripeConfigured": "Stripe is gekoppeld",
+    "stripeMissing": "Stripe is nog niet gekoppeld",
+    "stripeKeysHint": "Stripe-sleutels worden bij de winkel in de backend opgeslagen, niet in dit formulier. Zet bij Docker Compose STRIPE_PUBLISHABLE_KEY en STRIPE_SECRET_KEY (testsleutels) in .env voordat de demowinkel voor het eerst wordt aangemaakt."
+  }
+}

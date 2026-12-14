@@ -1,0 +1,29 @@
+{
+  "name": "@shopvirge-ce/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Domain types and typed ShopVirge API facades (no React).",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas": "./src/schemas.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@shopvirge/shopvirge-client": "file:../../vendor/shopvirge-shopvirge-client-0.10.0.tgz",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@shopvirge-ce/config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

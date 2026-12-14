@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Laden…",
+    "retry": "Opnieuw proberen",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "save": "Opslaan",
+    "saving": "Opslaan…",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "back": "Terug",
+    "search": "Zoeken",
+    "clear": "Wissen",
+    "yes": "Ja",
+    "no": "Nee",
+    "language": "Taal",
+    "theme": "Thema",
+    "light": "Licht",
+    "dark": "Donker",
+    "system": "Systeem",
+    "errorTitle": "Er ging iets mis",
+    "errorDescription": "We konden je verzoek niet afronden. Probeer het opnieuw.",
+    "notFoundTitle": "Pagina niet gevonden",
+    "notFoundDescription": "De pagina die je zoekt bestaat niet of is verplaatst."
+  },
+  "validation": {
+    "required": "Dit veld is verplicht",
+    "email": "Vul een geldig e-mailadres in",
+    "acceptTerms": "Je moet akkoord gaan met de algemene voorwaarden",
+    "positive": "Vul een positief getal in",
+    "integer": "Vul een geheel getal in",
+    "url": "Vul een geldige URL in die begint met http:// of https://",
+    "color": "Vul een kleur in zoals #1a2b3c",
+    "dateRange": "De einddatum moet na de begindatum liggen",
+    "discount": "De kortingsprijs moet lager zijn dan de prijs",
+    "key": "Gebruik alleen kleine letters, cijfers en streepjes"
+  }
+}

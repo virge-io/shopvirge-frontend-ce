@@ -1,0 +1,4 @@
+{
+  "extends": "@shopvirge-ce/config/tsconfig/library.json",
+  "include": ["src", "messages", "test"]
+}

@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Producten",
+    "categories": "Categorieën",
+    "cart": "Winkelwagen",
+    "menu": "Menu",
+    "skipToContent": "Naar de inhoud"
+  },
+  "home": {
+    "categories": "Shop per categorie",
+    "featured": "Uitgelichte producten",
+    "new": "Nieuw binnen",
+    "viewAll": "Bekijk alle producten"
+  },
+  "catalog": {
+    "title": "Alle producten",
+    "searchPlaceholder": "Zoek producten…",
+    "searchResults": "Resultaten voor “{q}”",
+    "resultCount": "{count, plural, =0 {Geen producten} one {# product} other {# producten}}",
+    "empty": "Geen producten gevonden",
+    "emptyHint": "Probeer een andere zoekterm of verwijder filters.",
+    "filters": "Filters",
+    "clearFilters": "Alle filters wissen",
+    "category": "Categorie",
+    "tags": "Tags",
+    "sort": "Sorteren op",
+    "sorts": {
+      "relevance": "Aanbevolen",
+      "name-asc": "Naam (A–Z)",
+      "name-desc": "Naam (Z–A)",
+      "price-asc": "Prijs (laag naar hoog)",
+      "price-desc": "Prijs (hoog naar laag)",
+      "newest": "Nieuwste"
+    },
+    "page": "Pagina {page} van {pageCount}",
+    "previous": "Vorige",
+    "next": "Volgende"
+  },
+  "product": {
+    "addToCart": "In winkelwagen",
+    "added": "Toegevoegd aan je winkelwagen",
+    "viewCart": "Bekijk winkelwagen",
+    "quantity": "Aantal",
+    "inStock": "Op voorraad",
+    "lowStock": "Nog maar {count} beschikbaar",
+    "outOfStock": "Uitverkocht",
+    "new": "Nieuw",
+    "sale": "Aanbieding",
+    "perMonth": "/ maand",
+    "perYear": "/ jaar",
+    "oneTime": "Eenmalig",
+    "monthly": "Maandelijks",
+    "yearly": "Jaarlijks",
+    "inclVat": "incl. btw",
+    "description": "Omschrijving",
+    "specifications": "Specificaties",
+    "share": "Delen",
+    "copyLink": "Link kopiëren",
+    "linkCopied": "Link gekopieerd",
+    "shareOn": "Delen op {network}",
+    "related": "Misschien ook interessant",
+    "maxOne": "Maximaal één per bestelling",
+    "digital": "Digitaal product"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "empty": "Je winkelwagen is leeg",
+    "emptyHint": "Bekijk onze producten en voeg iets toe dat je mooi vindt.",
+    "continueShopping": "Verder winkelen",
+    "remove": "Verwijderen",
+    "subtotal": "Subtotaal",
+    "shipping": "Verzendkosten",
+    "freeShipping": "Gratis",
+    "freeShippingHint": "Gratis verzending vanaf {amount}",
+    "total": "Totaal",
+    "checkout": "Afrekenen",
+    "removedItems": "Sommige producten zijn niet meer beschikbaar en zijn uit je winkelwagen verwijderd.",
+    "mixedPlans": "Eenmalige producten en abonnementen moeten apart besteld worden.",
+    "email": "E-mailadres",
+    "notes": "Opmerkingen (optioneel)",
+    "acceptTerms": "Ik ga akkoord met de <terms>algemene voorwaarden</terms>",
+    "placeOrder": "Door naar betalen",
+    "placingOrder": "Je bestelling wordt aangemaakt…",
+    "outOfStock": "Sommige producten zijn uitverkocht. Pas je winkelwagen aan."
+  },
+  "checkout": {
+    "title": "Betalen",
+    "orderNumber": "Bestelling #{number}",
+    "pay": "Betaal {amount}",
+    "processing": "Betaling wordt verwerkt…",
+    "notConfigured": "Online betalen is nog niet ingesteld voor deze winkel.",
+    "failed": "De betaling kon niet worden afgerond. Probeer het opnieuw.",
+    "summary": "Overzicht bestelling"
+  },
+  "order": {
+    "successTitle": "Bedankt voor je bestelling!",
+    "successDescription": "We hebben je bestelling #{number} ontvangen. Een bevestiging wordt verstuurd naar {email}.",
+    "failedTitle": "Betaling niet afgerond",
+    "failedDescription": "Je betaling is geannuleerd of mislukt. Je bestelling is niet geplaatst.",
+    "pendingTitle": "We verwerken je betaling",
+    "backToShop": "Terug naar de winkel",
+    "tryAgain": "Terug naar winkelwagen"
+  },
+  "info": {
+    "about": "Over ons",
+    "terms": "Algemene voorwaarden",
+    "privacy": "Privacybeleid",
+    "returns": "Retourbeleid",
+    "contact": "Contact"
+  },
+  "footer": {
+    "followUs": "Volg ons",
+    "info": "Informatie",
+    "poweredBy": "Mogelijk gemaakt door ShopVirge"
+  }
+}

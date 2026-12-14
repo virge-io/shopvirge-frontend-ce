@@ -1,0 +1,14 @@
+{
+  "extends": "@shopvirge-ce/config/tsconfig/library.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@shopvirge-ce/ui/*": ["./src/*"],
+      "@shopvirge-ce/ui/components/*": ["./src/components/*"],
+      "@shopvirge-ce/ui/lib/*": ["./src/lib/*"],
+      "@shopvirge-ce/ui/hooks/*": ["./src/hooks/*"]
+    }
+  },
+  "include": ["src"]
+}

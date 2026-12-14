@@ -1,0 +1,157 @@
+# ShopVirge Community Edition: the complete stack on one machine.
+#
+#   cp .env.example .env      # optional: Cognito for the back-office, Stripe test keys
+#   docker compose up --build
+#
+# Back-office http://localhost:3000 · Storefront http://localhost:3001 · API http://localhost:8080/docs · Mail http://localhost:8025
+# Backend only, for `pnpm dev` of the apps: docker compose up -d seed mailpit   (starts postgres, s3, backend too)
+#
+# Development credentials only. Never expose this stack to the internet as is.
+
+name: shopvirge
+
+x-backend-env: &backend-env
+  ENVIRONMENT: local
+  DATABASE_URI: postgresql://shop:shop@postgres:5432/shop
+  SESSION_SECRET: ${SESSION_SECRET:-local-dev-session-secret}
+  SINGLE_SHOP_ID: ${SHOP_ID:-51799a20-6a7c-4867-9545-fed56051a203}
+  MCP_ENABLED: 'false'
+  LOG_LEVEL: INFO
+  GUI_URI: ${ADMIN_URL:-http://localhost:3000}
+  # Cognito (back-office login). The storefront works without it.
+  AWS_COGNITO_REGION: ${COGNITO_REGION:-eu-central-1}
+  AWS_COGNITO_USERPOOL_ID: ${COGNITO_USERPOOL_ID:-not-configured}
+  AWS_COGNITO_CLIENT_ID: ${COGNITO_CLIENT_ID:-not-configured}
+  # S3-compatible storage (SeaweedFS). Images are uploaded and served from one public-read bucket.
+  S3_ENDPOINT_URL: http://s3:8333
+  S3_PUBLIC_ENDPOINT_URL: http://localhost:${S3_PORT:-8333}
+  S3_REGION: us-east-1
+  S3_BUCKET_UPLOAD_ACCESS_KEY_ID: shopvirge
+  S3_BUCKET_UPLOAD_SECRET_ACCESS_KEY: shopvirge-dev-secret
+  S3_BUCKET_UPLOAD_IMAGES_NAME: shopvirge-images
+  S3_BUCKET_IMAGES_ACCESS_KEY_ID: shopvirge
+  S3_BUCKET_IMAGES_SECRET_ACCESS_KEY: shopvirge-dev-secret
+  S3_BUCKET_IMAGES_NAME: shopvirge-images
+  # Mail goes to Mailpit.
+  SMTP_ENABLED: 'true'
+  SMTP_HOST: mailpit
+  SMTP_PORT: '1025'
+  SMTP_TLS: 'false'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    ports: ['${POSTGRES_PORT:-5432}:5432']
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U shop -d shop']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  s3:
+    image: chrislusf/seaweedfs:4.56
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -master.volumeSizeLimitMB=1024
+    ports: ['${S3_PORT:-8333}:8333']
+    volumes:
+      - s3-data:/data
+      - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      # Anonymous requests to the root are refused (403) once the gateway is up.
+      test: ['CMD-SHELL', "wget -q -S -O /dev/null http://127.0.0.1:8333/ 2>&1 | grep -q 'HTTP/' "]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  mailpit:
+    image: axllent/mailpit:v1.29
+    ports: ['${MAILPIT_PORT:-8025}:8025']
+
+  backend:
+    build:
+      # A checkout of shopvirge-backend next to this repo, or a git URL (see .env.example).
+      context: ${SHOPVIRGE_BACKEND_CONTEXT:-../shopvirge-backend}
+    environment: *backend-env
+    ports: ['${BACKEND_PORT:-8080}:8080']
+    depends_on:
+      postgres: { condition: service_healthy }
+      s3: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/')",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+      start_period: 10s
+
+  seed:
+    # One-shot: creates the demo shop, catalogue and images when the shop is still empty.
+    build:
+      context: ${SHOPVIRGE_BACKEND_CONTEXT:-../shopvirge-backend}
+    environment:
+      <<: *backend-env
+      PYTHONPATH: /app
+      DEMO_STRIPE_PUBLIC_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+      DEMO_STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+    command: ['python', 'scripts/seed_demo_catalog.py', '--if-empty']
+    depends_on:
+      backend: { condition: service_healthy }
+    restart: 'no'
+
+  storefront:
+    build:
+      context: .
+      dockerfile: docker/next.Dockerfile
+      args: { APP: storefront }
+    environment:
+      SHOPVIRGE_API_URL: http://backend:8080
+      SHOPVIRGE_SHOP_ID: ${SHOP_ID:-51799a20-6a7c-4867-9545-fed56051a203}
+      PORT: 3001
+      SITE_URL: ${STOREFRONT_URL:-http://localhost:3001}
+      IMAGE_MODE: direct
+      IMAGE_BASE_URL: http://localhost:${S3_PORT:-8333}/shopvirge-images
+      IMAGE_INTERNAL_BASE_URL: http://s3:8333/shopvirge-images
+      THEME: ${THEME:-default}
+      REVALIDATE_SECONDS: ${REVALIDATE_SECONDS:-300}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-local-dev-revalidate-secret}
+    ports: ['${STOREFRONT_PORT:-3001}:3001']
+    depends_on:
+      backend: { condition: service_healthy }
+      seed: { condition: service_completed_successfully }
+
+  admin:
+    build:
+      context: .
+      dockerfile: docker/next.Dockerfile
+      args: { APP: admin }
+    environment:
+      PORT: 3000
+      SHOPVIRGE_API_URL: http://backend:8080
+      SHOPVIRGE_SHOP_ID: ${SHOP_ID:-51799a20-6a7c-4867-9545-fed56051a203}
+      # Same user pool and app client as the backend validates against (see .env.example).
+      AUTH_COGNITO_ISSUER: ${COGNITO_USERPOOL_ID:+https://cognito-idp.${COGNITO_REGION:-eu-central-1}.amazonaws.com/${COGNITO_USERPOOL_ID}}
+      AUTH_COGNITO_ID: ${COGNITO_CLIENT_ID:-}
+      AUTH_COGNITO_SECRET: ${COGNITO_CLIENT_SECRET:-}
+      AUTH_SECRET: ${AUTH_SECRET:-local-dev-auth-secret-change-me}
+      AUTH_URL: ${ADMIN_URL:-http://localhost:3000}
+      STOREFRONT_URL: ${STOREFRONT_URL:-http://localhost:3001}
+      STOREFRONT_INTERNAL_URL: http://storefront:3001
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-local-dev-revalidate-secret}
+      IMAGE_MODE: direct
+      IMAGE_BASE_URL: http://localhost:${S3_PORT:-8333}/shopvirge-images
+    ports: ['${ADMIN_PORT:-3000}:3000']
+    depends_on:
+      backend: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  s3-data:

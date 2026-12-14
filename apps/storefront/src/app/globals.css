@@ -1,0 +1,5 @@
+@import '@shopvirge-ce/ui/globals.css';
+/* Customer theme overrides: edit this file to restyle the storefront (docs/guides/theming.md). */
+@import '../theme/theme.css';
+
+@source '../';

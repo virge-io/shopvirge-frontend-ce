@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "categories": "Categories",
+    "cart": "Cart",
+    "menu": "Menu",
+    "skipToContent": "Skip to content"
+  },
+  "home": {
+    "categories": "Shop by category",
+    "featured": "Featured products",
+    "new": "New arrivals",
+    "viewAll": "View all products"
+  },
+  "catalog": {
+    "title": "All products",
+    "searchPlaceholder": "Search products…",
+    "searchResults": "Results for “{q}”",
+    "resultCount": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "empty": "No products found",
+    "emptyHint": "Try another search term or remove some filters.",
+    "filters": "Filters",
+    "clearFilters": "Clear all filters",
+    "category": "Category",
+    "tags": "Tags",
+    "sort": "Sort by",
+    "sorts": {
+      "relevance": "Recommended",
+      "name-asc": "Name (A–Z)",
+      "name-desc": "Name (Z–A)",
+      "price-asc": "Price (low to high)",
+      "price-desc": "Price (high to low)",
+      "newest": "Newest"
+    },
+    "page": "Page {page} of {pageCount}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "added": "Added to your cart",
+    "viewCart": "View cart",
+    "quantity": "Quantity",
+    "inStock": "In stock",
+    "lowStock": "Only {count} left",
+    "outOfStock": "Out of stock",
+    "new": "New",
+    "sale": "Sale",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "oneTime": "One-time",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "inclVat": "incl. VAT",
+    "description": "Description",
+    "specifications": "Specifications",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied to clipboard",
+    "shareOn": "Share on {network}",
+    "related": "You may also like",
+    "maxOne": "Limited to one per order",
+    "digital": "Digital product"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "empty": "Your cart is empty",
+    "emptyHint": "Browse our products and add something you like.",
+    "continueShopping": "Continue shopping",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "freeShipping": "Free",
+    "freeShippingHint": "Free shipping from {amount}",
+    "total": "Total",
+    "checkout": "Checkout",
+    "removedItems": "Some products are no longer available and were removed from your cart.",
+    "mixedPlans": "One-time and subscription products must be ordered separately.",
+    "email": "Email address",
+    "notes": "Notes (optional)",
+    "acceptTerms": "I accept the <terms>terms and conditions</terms>",
+    "placeOrder": "Continue to payment",
+    "placingOrder": "Creating your order…",
+    "outOfStock": "Some products are out of stock. Please adjust your cart."
+  },
+  "checkout": {
+    "title": "Payment",
+    "orderNumber": "Order #{number}",
+    "pay": "Pay {amount}",
+    "processing": "Processing payment…",
+    "notConfigured": "Online payments are not configured for this shop yet.",
+    "failed": "The payment could not be completed. Please try again.",
+    "summary": "Order summary"
+  },
+  "order": {
+    "successTitle": "Thank you for your order!",
+    "successDescription": "We received your order #{number}. A confirmation will be sent to {email}.",
+    "failedTitle": "Payment not completed",
+    "failedDescription": "Your payment was cancelled or failed. Your order has not been placed.",
+    "pendingTitle": "We are processing your payment",
+    "backToShop": "Back to the shop",
+    "tryAgain": "Return to cart"
+  },
+  "info": {
+    "about": "About us",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy",
+    "returns": "Return policy",
+    "contact": "Contact"
+  },
+  "footer": {
+    "followUs": "Follow us",
+    "info": "Information",
+    "poweredBy": "Powered by ShopVirge"
+  }
+}

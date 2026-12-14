@@ -1,0 +1,21 @@
+{
+  "name": "@shopvirge-ce/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "UI translations (EN, NL) for the storefront and back-office.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./messages/*": "./messages/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@shopvirge-ce/config": "workspace:*",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "nav": {
+    "backOffice": "Back-office",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "categories": "Categories",
+    "tags": "Tags",
+    "attributes": "Attributes",
+    "orders": "Orders",
+    "settings": "Settings",
+    "activity": "Activity",
+    "trash": "Trash",
+    "apiKeys": "API keys",
+    "account": "Account",
+    "viewShop": "View shop",
+    "signOut": "Sign out",
+    "roleAdmin": "Administrator",
+    "roleMember": "Shop manager",
+    "group": {
+      "catalogue": "Catalogue",
+      "sales": "Sales",
+      "shop": "Shop"
+    },
+    "locale": {
+      "en": "English",
+      "nl": "Nederlands"
+    }
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInDescription": "Sign in to manage your shop.",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "signInFailed": "Signing in failed",
+    "signInFailedDescription": "Please try again. If the problem persists, check the Cognito app client settings.",
+    "notConfiguredTitle": "Sign-in is not configured yet",
+    "notConfiguredDescription": "Set these environment variables for your Cognito user pool and restart the back-office:",
+    "noAccessTitle": "No access to this shop",
+    "noAccessDescription": "You are signed in, but your account is not a member of this shop. Ask an administrator to add you to the Cognito group named after the shop id:"
+  },
+  "feedback": {
+    "saved": "Changes saved",
+    "deleted": "Moved to the trash",
+    "restored": "Restored",
+    "error": "That did not work"
+  },
+  "table": {
+    "columns": "Columns",
+    "showColumns": "Show columns",
+    "noResults": "No results.",
+    "count": "{from}–{to} of {total}",
+    "pageSize": "Rows per page",
+    "perPage": "{count} / page",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "openShop": "Open shop",
+    "products": "Products",
+    "categories": "Categories",
+    "pendingOrders": "Pending orders",
+    "checklistTitle": "Launch checklist",
+    "checklistDescription": "Everything your shop needs before you open it to customers.",
+    "done": "Done",
+    "todo": "To do",
+    "fix": "Fix",
+    "checklist": {
+      "legal-texts": {
+        "title": "Legal texts",
+        "description": "Terms, privacy policy and return policy are filled in."
+      },
+      "catalogue": {
+        "title": "Catalogue",
+        "description": "At least one category and one product."
+      },
+      "payments": {
+        "title": "Payments",
+        "description": "A Stripe publishable key is configured for checkout."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "A Google Analytics measurement id is set (optional)."
+      }
+    },
+    "recentOrders": "Recent orders",
+    "recentActivity": "Recent activity",
+    "viewAll": "View all",
+    "noOrders": "No orders yet.",
+    "noActivity": "No changes yet.",
+    "emptyCatalogue": "Your catalogue has no products yet. Categories: {categories}.",
+    "entity": {
+      "product": "Product",
+      "category": "Category",
+      "tag": "Tag",
+      "attribute": "Attribute"
+    }
+  },
+  "tax": {
+    "vat_standard": "Standard rate",
+    "vat_lower_1": "Reduced rate 1",
+    "vat_lower_2": "Reduced rate 2",
+    "vat_lower_3": "Reduced rate 3",
+    "vat_special": "Special rate",
+    "vat_zero": "Zero rate"
+  },
+  "form": {
+    "mainLanguage": "main",
+    "fallbackHint": "Leave empty to show the main language text.",
+    "enteredInclVat": "Entered including {rate}% VAT",
+    "enteredExVat": "Entered excluding VAT",
+    "exVatIs": "€ {amount} excluding VAT",
+    "inclVatIs": "€ {amount} including {rate}% VAT",
+    "imageTooLarge": "The image is too large (max 10 MB).",
+    "uploadFailed": "Uploading the image failed",
+    "replaceImage": "Replace image",
+    "uploadImage": "Upload image",
+    "removeImage": "Remove image",
+    "uploadProgress": "Uploading image: {percent}%"
+  },
+  "products": {
+    "title": "Products",
+    "new": "New product",
+    "edit": "Edit product",
+    "newDescription": "Add a product to your catalogue.",
+    "editDescription": "Changes are visible in the shop within seconds after saving.",
+    "search": "Search products",
+    "searchPlaceholder": "Search by name or description",
+    "idOrSku": "ID or SKU",
+    "allCategories": "All categories",
+    "allTaxCategories": "All tax categories",
+    "priceRange": "Price",
+    "modifiedRange": "Modified",
+    "min": "Min",
+    "max": "Max",
+    "from": "From",
+    "to": "To",
+    "clearFilters": "Clear filters",
+    "emptyTitle": "No products yet",
+    "emptyDescription": "Create your first product, or change the filters.",
+    "name": "Name",
+    "category": "Category",
+    "price": "Price",
+    "priceExVat": "Price excl. VAT",
+    "priceInclVat": "Price incl. VAT",
+    "taxCategory": "Tax category",
+    "stock": "Stock",
+    "flags": "Flags",
+    "modified": "Modified",
+    "content": "Content",
+    "descriptionShort": "Short description",
+    "description": "Description",
+    "markdownHint": "You can use Markdown.",
+    "images": "Images",
+    "imagesDescription": "Up to 6 images. The first one is used in listings and when sharing.",
+    "mainImage": "Main image",
+    "imageN": "Image {n}",
+    "makeMainImage": "Make image {n} the main image",
+    "moveImageEarlier": "Move image {n} earlier",
+    "moveImageLater": "Move image {n} later",
+    "pricing": "Pricing",
+    "pricingDescription": "Prices are stored excluding VAT; the shop shows them including VAT.",
+    "enterInclVat": "Enter incl. VAT",
+    "recurringMonthly": "Monthly subscription",
+    "recurringYearly": "Yearly subscription",
+    "discountedPrice": "Discounted price",
+    "discountFrom": "Discount from",
+    "discountTo": "Discount until",
+    "organisation": "Organisation",
+    "noCategory": "No category",
+    "sku": "SKU",
+    "skuDescription": "Used in product URLs when set.",
+    "tags": "Tags",
+    "noTags": "There are no tags yet.",
+    "manageTags": "Manage tags",
+    "availability": "Availability",
+    "stockDescription": "Leave empty for unlimited stock.",
+    "featured": "Featured",
+    "featuredDescription": "Shown on the home page.",
+    "newDescriptionFlag": "Marked as new in the shop.",
+    "shippable": "Needs shipping",
+    "maxOne": "Max. one per order",
+    "maxOneDescription": "Customers can order only one of this product.",
+    "attributes": "Attributes",
+    "attributesDescription": "Customers can filter on these values in the shop.",
+    "noOptions": "No options yet",
+    "viewInShop": "View in shop",
+    "deleteTitle": "Delete this product?",
+    "deleteDescription": "The product disappears from the shop. You can restore it from the trash.",
+    "deleted": "Product moved to the trash"
+  },
+  "categories": {
+    "title": "Categories",
+    "description": "Group products and build the shop navigation. The order here is the order in the shop.",
+    "new": "New category",
+    "edit": "Edit category",
+    "order": "Order",
+    "name": "Name",
+    "products": "Products",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "emptyTitle": "No categories yet",
+    "emptyDescription": "Categories appear in the shop navigation.",
+    "deleteTitle": "Delete “{name}”?",
+    "deleteDescription": "You can restore it from the trash.",
+    "deleteWithProducts": "{count, plural, one {# product is} other {# products are}} still in this category. The backend refuses deletion unless they are detached.",
+    "detachProducts": "Detach the products (they keep existing without a category)",
+    "deleted": "Category moved to the trash",
+    "descriptionField": "Description",
+    "color": "Colour",
+    "image": "Image"
+  },
+  "tags": {
+    "title": "Tags",
+    "description": "Labels such as “Sale” or “Eco”. Customers can filter on them in the shop.",
+    "new": "New tag",
+    "edit": "Edit tag",
+    "name": "Name",
+    "key": "Key",
+    "keyDescription": "Lowercase identifier; generated from the name when left empty.",
+    "emptyTitle": "No tags yet",
+    "emptyDescription": "Create tags to label and filter products.",
+    "deleteTitle": "Delete “{name}”?",
+    "deleteDescription": "The tag is removed from all products. You can restore it from the trash.",
+    "deleted": "Tag moved to the trash"
+  },
+  "attributes": {
+    "title": "Attributes",
+    "description": "Product properties with fixed values, such as colour or size. Used for filters in the shop.",
+    "new": "New attribute",
+    "edit": "Edit attribute",
+    "name": "Name",
+    "key": "Key",
+    "keyDescription": "Lowercase identifier, e.g. colour.",
+    "unit": "Unit",
+    "unitDescription": "Optional, e.g. cm or L.",
+    "emptyTitle": "No attributes yet",
+    "emptyDescription": "Create an attribute such as “Colour” and add its options.",
+    "deleteTitle": "Delete “{name}”?",
+    "deleteDescription": "The attribute and its options are removed from all products. You can restore it from the trash.",
+    "deleted": "Attribute moved to the trash",
+    "noOptions": "No options yet.",
+    "newOption": "New option",
+    "addOption": "Add",
+    "duplicateOption": "This option already exists.",
+    "removeOption": "Remove {value}"
+  },
+  "orders": {
+    "title": "Orders",
+    "detailTitle": "Order",
+    "orderNumber": "Order #{number}",
+    "all": "All",
+    "status": {
+      "pending": "Pending",
+      "complete": "Complete",
+      "cancelled": "Cancelled"
+    },
+    "statusLabel": "Status",
+    "number": "Number",
+    "date": "Date",
+    "customer": "Customer",
+    "items": "Items",
+    "total": "Total",
+    "search": "Search orders",
+    "searchPlaceholder": "Order number or e-mail",
+    "from": "From",
+    "to": "To",
+    "clearFilters": "Clear filters",
+    "emptyTitle": "No orders yet",
+    "emptyDescription": "Orders placed in the shop appear here.",
+    "backToOrders": "Orders",
+    "product": "Product",
+    "quantity": "Qty",
+    "price": "Price",
+    "lineTotal": "Total",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "plan": {
+      "onetime": "One-time",
+      "monthly": "Monthly subscription",
+      "yearly": "Yearly subscription"
+    },
+    "changeStatus": "Change status",
+    "changeStatusTitle": "Change the status to “{status}”?",
+    "changeStatusDescription": "The customer is not notified automatically.",
+    "statusChanged": "Status changed",
+    "completedAt": "Completed on {date}",
+    "notes": "Notes"
+  },
+  "revisions": {
+    "history": "History",
+    "historyOf": "History of {name}",
+    "historyDescription": "Every change is kept. Compare versions or go back to an earlier one.",
+    "noHistory": "No changes recorded yet.",
+    "changes": "Changes",
+    "changesTitle": "Changes in version {no}",
+    "comparedWith": "Compared with version {no}.",
+    "firstRevision": "This is the first recorded version.",
+    "noChanges": "No differences.",
+    "field": "Field",
+    "before": "Before",
+    "after": "After",
+    "restore": "Restore",
+    "restoreTitle": "Restore version {no}?",
+    "restoreDescription": "The current values are replaced by this version. That change is recorded as a new version, so you can undo it.",
+    "restored": "Restored as version {no}",
+    "restoredWithWarnings": "Restored with warnings",
+    "nothingToRestore": "Nothing to restore: the values are already the same.",
+    "system": "System",
+    "apiKey": "API key",
+    "user": "User",
+    "action": {
+      "create": "Created",
+      "update": "Updated",
+      "delete": "Deleted",
+      "restore": "Restored",
+      "baseline": "Baseline"
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "description": "All changes to products, categories, tags and attributes.",
+    "trash": "Trash",
+    "when": "When",
+    "type": "Type",
+    "name": "Name",
+    "action": "Action",
+    "by": "By",
+    "allTypes": "All types",
+    "entity": {
+      "product": "Product",
+      "category": "Category",
+      "tag": "Tag",
+      "attribute": "Attribute"
+    },
+    "deletedAt": "Deleted",
+    "restore": "Restore",
+    "trashEmptyTitle": "The trash is empty",
+    "trashEmptyDescription": "Deleted products, categories, tags and attributes appear here.",
+    "trashDescription": "Deleted items you can bring back."
+  },
+  "apiKeys": {
+    "title": "API keys",
+    "description": "Keys for integrations such as an ERP, a PIM sync or an AI agent. A key can manage the catalogue and orders of this shop.",
+    "new": "New API key",
+    "newDescription": "Give the key a name so you know later what uses it.",
+    "name": "Name",
+    "namePlaceholder": "e.g. ERP sync",
+    "create": "Create key",
+    "prefix": "Key",
+    "created": "Created",
+    "lastUsed": "Last used",
+    "never": "Never",
+    "status": "Status",
+    "active": "Active",
+    "revokedBadge": "Revoked",
+    "revoke": "Revoke",
+    "revokeTitle": "Revoke “{name}”?",
+    "revokeDescription": "Integrations using this key stop working immediately. This cannot be undone.",
+    "revoked": "Key revoked",
+    "emptyTitle": "No API keys",
+    "emptyDescription": "Create a key to connect another system to your shop.",
+    "createdTitle": "“{name}” created",
+    "createdDescription": "Store the key in your integration's secret settings.",
+    "onceTitle": "Copy the key now",
+    "onceDescription": "It is shown only once. If you lose it, revoke it and create a new one.",
+    "secret": "API key",
+    "copy": "Copy",
+    "done": "I have stored the key"
+  },
+  "account": {
+    "title": "Account",
+    "profile": "Profile",
+    "profileDescription": "Managed in your Cognito user pool.",
+    "name": "Name",
+    "email": "E-mail",
+    "role": "Role",
+    "roleAdmin": "Administrator",
+    "roleShop": "Shop manager",
+    "shop": "Shop",
+    "preferences": "Preferences",
+    "language": "Interface language",
+    "locale": {
+      "en": "English",
+      "nl": "Nederlands"
+    },
+    "theme": "Theme",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "signOut": "Sign out"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Configure your shop. Changes are live in the shop shortly after saving.",
+    "sections": "Sections",
+    "saved": "Settings saved",
+    "invalid": "Some fields are not valid. Check the highlighted fields.",
+    "duplicateNamesTitle": "Product names are not unique",
+    "duplicateNamesDescription": "Unique product names can only be switched on when every product has its own name. “{name}” is used by more than one product: rename them, then save again.",
+    "duplicateNamesShow": "Show these products",
+    "section": {
+      "general": {
+        "title": "General",
+        "description": "Name, logo and banner of your shop."
+      },
+      "languages": {
+        "title": "Languages",
+        "description": "The main language and up to two extra languages for your content."
+      },
+      "texts": {
+        "title": "Texts",
+        "description": "About us and the legal pages, per language."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Shown in the shop footer and used in structured data for search engines."
+      },
+      "storefront": {
+        "title": "Storefront",
+        "description": "What the shop shows and how it behaves."
+      },
+      "shipping": {
+        "title": "Shipping",
+        "description": "Shipping costs added at checkout."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "Measure visits with Google Analytics."
+      },
+      "payments": {
+        "title": "Payments",
+        "description": "Online payments through Stripe."
+      }
+    },
+    "shopName": "Shop name",
+    "logo": "Logo",
+    "banner": "Banner",
+    "mainLanguage": "Main language",
+    "mainLanguageDescription": "Every text must exist in this language.",
+    "mainLanguageRequired": "Choose a main language.",
+    "extraLanguage": "Extra language {n}",
+    "chooseLanguage": "Choose a language",
+    "languageFor": "Language for {slot}",
+    "text": {
+      "about": "About us",
+      "terms": "Terms and conditions",
+      "privacy_policy": "Privacy policy",
+      "return_policy": "Return policy"
+    },
+    "markdownHint": "You can use Markdown.",
+    "legalHint": "Required before you open the shop. You can use Markdown.",
+    "company": "Company name",
+    "email": "E-mail",
+    "phone": "Phone",
+    "website": "Website",
+    "address": "Address",
+    "zipCode": "Postcode",
+    "city": "City",
+    "socials": "Social media",
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "twitter": "X (Twitter)",
+      "linkedin": "LinkedIn",
+      "tiktok": "TikTok"
+    },
+    "toggle": {
+      "show_new_products": {
+        "label": "New products",
+        "description": "Show a “New” section on the home page."
+      },
+      "show_featured_products": {
+        "label": "Featured products",
+        "description": "Show featured products on the home page."
+      },
+      "show_categories": {
+        "label": "Categories on home page",
+        "description": "Show the category tiles on the home page."
+      },
+      "show_shop_name": {
+        "label": "Shop name in header",
+        "description": "Show the name next to the logo."
+      },
+      "show_nav_categories": {
+        "label": "Categories in navigation",
+        "description": "Show categories in the main menu."
+      },
+      "enable_stock_on_products": {
+        "label": "Show stock",
+        "description": "Show stock levels and block ordering when sold out."
+      },
+      "enable_attributes_for_categories": {
+        "label": "Attribute filters",
+        "description": "Show attribute filters on category pages."
+      },
+      "force_unique_product_names": {
+        "label": "Unique product names",
+        "description": "Use the product name in URLs instead of the SKU. Names must then be unique."
+      }
+    },
+    "shippingEnabled": "Charge shipping costs",
+    "shippingFee": "Shipping fee",
+    "freeAbove": "Free shipping from",
+    "freeAboveEnabled": "Free shipping above an order amount",
+    "gaId": "Measurement ID",
+    "gaDescription": "Leave empty to disable analytics.",
+    "stripeConfigured": "Stripe is connected",
+    "stripeMissing": "Stripe is not connected yet",
+    "stripeKeysHint": "Stripe keys are stored with the shop in the backend, not in this form. With Docker Compose, set STRIPE_PUBLISHABLE_KEY and STRIPE_SECRET_KEY (test keys) in .env before the demo shop is first created."
+  }
+}

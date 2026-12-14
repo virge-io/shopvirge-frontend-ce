@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm turbo lint typecheck test build
+
+  e2e:
+    name: End-to-end (docker compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # The backend is pinned to the commit these tests were run against (head of
+      # virge-io/shopvirge-backend#172), because its branch is deleted on merge. Override with the
+      # BACKEND_REF repository variable (a branch, tag or full commit SHA).
+      SHOPVIRGE_BACKEND_CONTEXT: https://github.com/virge-io/shopvirge-backend.git#${{ vars.BACKEND_REF || '773d93b2c59bb33a8235e8af64c08763527c64f3' }}
+      # Optional Stripe test keys: the Stripe checkout e2e tests skip without them.
+      STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_TEST_PUBLISHABLE_KEY }}
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Start the stack
+        run: docker compose up -d --build storefront admin
+      - name: Wait for the demo shop
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:3001/en/p/AP-SHELL/storm-shell-jacket >/dev/null \
+              && curl -fsS -o /dev/null http://localhost:3000/login && exit 0
+            sleep 5
+          done
+          docker compose ps
+          docker compose logs --tail 100
+          exit 1
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @shopvirge-ce/storefront exec playwright install --with-deps chromium
+      - run: pnpm e2e --continue
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 200
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/*/playwright-report
+            apps/*/test-results
+          retention-days: 7

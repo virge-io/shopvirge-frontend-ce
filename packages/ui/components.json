@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@shopvirge-ce/ui/components",
+    "utils": "@shopvirge-ce/ui/lib/utils",
+    "hooks": "@shopvirge-ce/ui/hooks",
+    "lib": "@shopvirge-ce/ui/lib",
+    "ui": "@shopvirge-ce/ui/components"
+  }
+}

@@ -1,0 +1,66 @@
+/*
+ * Theme presets. Select one with <html data-theme="..."> (env THEME / NEXT_PUBLIC_THEME).
+ * A preset only overrides tokens; copy one as a starting point for your own brand.
+ */
+
+/* ocean: calm blue, rounded */
+[data-theme='ocean'] {
+  --radius: 0.875rem;
+  --primary: oklch(0.52 0.15 245);
+  --primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.95 0.03 230);
+  --accent-foreground: oklch(0.3 0.08 245);
+  --ring: oklch(0.6 0.13 245);
+  --badge-new: oklch(0.65 0.15 200);
+}
+[data-theme='ocean'].dark,
+[data-theme='ocean'] .dark {
+  --primary: oklch(0.72 0.13 235);
+  --primary-foreground: oklch(0.18 0.03 245);
+  --accent: oklch(0.3 0.05 240);
+  --accent-foreground: oklch(0.95 0.02 230);
+}
+
+/* forest: natural green, soft corners, serif headings */
+[data-theme='forest'] {
+  --radius: 0.5rem;
+  --font-heading: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --background: oklch(0.99 0.005 120);
+  --primary: oklch(0.45 0.1 150);
+  --primary-foreground: oklch(0.98 0.01 120);
+  --secondary: oklch(0.95 0.02 120);
+  --accent: oklch(0.94 0.03 140);
+  --accent-foreground: oklch(0.3 0.06 150);
+  --ring: oklch(0.55 0.1 150);
+  --badge-new: oklch(0.6 0.14 80);
+}
+[data-theme='forest'].dark,
+[data-theme='forest'] .dark {
+  --background: oklch(0.17 0.015 150);
+  --card: oklch(0.21 0.02 150);
+  --popover: oklch(0.21 0.02 150);
+  --primary: oklch(0.72 0.12 150);
+  --primary-foreground: oklch(0.17 0.02 150);
+  --secondary: oklch(0.27 0.02 150);
+  --accent: oklch(0.3 0.03 150);
+  --accent-foreground: oklch(0.95 0.02 140);
+}
+
+/* sunset: warm, bold, square */
+[data-theme='sunset'] {
+  --radius: 0.25rem;
+  --primary: oklch(0.62 0.2 35);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.96 0.03 60);
+  --accent-foreground: oklch(0.4 0.12 35);
+  --ring: oklch(0.7 0.17 45);
+  --price-sale: oklch(0.55 0.22 25);
+  --badge-new: oklch(0.7 0.17 60);
+}
+[data-theme='sunset'].dark,
+[data-theme='sunset'] .dark {
+  --primary: oklch(0.72 0.18 45);
+  --primary-foreground: oklch(0.2 0.04 35);
+  --accent: oklch(0.32 0.06 40);
+  --accent-foreground: oklch(0.96 0.03 60);
+}

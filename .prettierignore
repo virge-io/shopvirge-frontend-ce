@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.next
+dist
+coverage
+docs/*.xlsx
+next-env.d.ts
+playwright-report
+test-results

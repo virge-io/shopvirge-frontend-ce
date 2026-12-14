@@ -1,0 +1,13 @@
+{
+  "identities": [
+    {
+      "name": "shopvirge",
+      "credentials": [{ "accessKey": "shopvirge", "secretKey": "shopvirge-dev-secret" }],
+      "actions": ["Admin", "Read", "List", "Write", "Tagging"]
+    },
+    {
+      "name": "anonymous",
+      "actions": ["Read:shopvirge-images"]
+    }
+  ]
+}
