@@ -20,6 +20,12 @@ const getStripe = (key: string) => {
   return stripeCache.get(key)!;
 };
 
+/**
+ * confirmPayment errors the customer can fix on this page (incomplete input) or that are
+ * transient. The order stays pending and the form stays usable. Any other error is terminal.
+ */
+const RETRYABLE_ERRORS = new Set(['validation_error', 'api_connection_error', 'rate_limit_error']);
+
 /** Reads the theme tokens so the Stripe form matches the storefront theme. */
 function useStripeAppearance(): Appearance {
   const { resolvedTheme } = useTheme();
@@ -69,8 +75,29 @@ function Form({
       confirmParams: { return_url: returnUrl },
     });
     // Only reached on immediate errors; on success Stripe redirects to return_url.
-    setError(stripeError.message ?? t('failed'));
-    setSubmitting(false);
+    if (RETRYABLE_ERRORS.has(stripeError.type)) {
+      setError(stripeError.message ?? t('failed'));
+      setSubmitting(false);
+      return;
+    }
+    // Terminal failure (decline, unusable intent): settle it like a redirect from Stripe, so the
+    // order does not stay pending if the customer leaves. The order page verifies the intent with
+    // Stripe and cancels the order.
+    const intent = stripeError.payment_intent;
+    const target = new URL(returnUrl, window.location.href);
+    if (intent?.id && intent.client_secret) {
+      target.searchParams.set('payment_intent', intent.id);
+      target.searchParams.set('payment_intent_client_secret', intent.client_secret);
+    } else {
+      try {
+        await cancelOrderAction(orderId);
+      } catch {
+        setError(stripeError.message ?? t('failed'));
+        setSubmitting(false);
+        return;
+      }
+    }
+    window.location.assign(target.toString());
   };
 
   const cancel = async () => {

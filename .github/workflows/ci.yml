@@ -36,6 +36,9 @@ jobs:
     env:
       # Until virge-io/shopvirge-backend#172 is merged the stack needs its branch.
       SHOPVIRGE_BACKEND_CONTEXT: https://github.com/virge-io/shopvirge-backend.git#${{ vars.BACKEND_REF || 'feat/community-edition' }}
+      # Optional Stripe test keys: the Stripe checkout e2e tests skip without them.
+      STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_TEST_PUBLISHABLE_KEY }}
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
