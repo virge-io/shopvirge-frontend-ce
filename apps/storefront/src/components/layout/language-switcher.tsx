@@ -12,8 +12,9 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 
 /**
- * Switches language while staying on the equivalent page (SF-31). Pages redirect to the
- * localized slug when needed (product and category slugs differ per language).
+ * Switches language while staying on the equivalent page (SF-31). Product handles and category
+ * slugs can differ per language: those pages look up a foreign handle or slug in the other
+ * languages and redirect to the localized URL by id (`findProduct`, `resolveCategory`).
  */
 export function LanguageSwitcher({
   current,

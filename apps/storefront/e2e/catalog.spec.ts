@@ -29,6 +29,18 @@ test.describe('home and navigation', () => {
     await expect(page).toHaveURL(/\/nl\/products$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
   });
+
+  test('language switch on a product opens the localized product URL', async ({ page }) => {
+    await page.goto('/en/p/AP-SHELL/storm-shell-jacket');
+    const nlHref = await page.locator('link[rel="alternate"][hreflang="nl"]').getAttribute('href');
+    const nlPath = new URL(nlHref!).pathname;
+    await page.getByRole('button', { name: 'Language' }).click();
+    await page.getByRole('menuitem', { name: /nederlands/i }).click();
+    // Handles can differ per language; the page maps the English handle to the Dutch URL.
+    await expect(page).toHaveURL((url) => url.pathname === nlPath);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
 });
 
 test.describe('catalogue', () => {

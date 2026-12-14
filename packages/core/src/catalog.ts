@@ -122,3 +122,32 @@ export function tagFacet(
   }
   return [...tags.values()].sort((a, b) => a.label.localeCompare(b.label));
 }
+
+/** Finds a product by its URL handle, id or SKU in one language's catalogue. */
+export function findByHandle(
+  catalog: readonly CatalogProduct[],
+  handle: string,
+): CatalogProduct | null {
+  return catalog.find((p) => p.handle === handle || p.id === handle || p.sku === handle) ?? null;
+}
+
+/**
+ * Resolves a product handle for one language (SF-31). Handles can differ per language (with unique
+ * product names they derive from the localized name), so a handle from another language, for
+ * example after switching language, is matched there and mapped back by product id.
+ * `redirect` is true when the handle belongs to another language.
+ */
+export function resolveProductHandle(
+  local: readonly CatalogProduct[],
+  others: readonly (readonly CatalogProduct[])[],
+  handle: string,
+): { product: CatalogProduct; redirect: boolean } | null {
+  const direct = findByHandle(local, handle);
+  if (direct) return { product: direct, redirect: false };
+  for (const catalog of others) {
+    const other = findByHandle(catalog, handle);
+    const match = other && local.find((p) => p.id === other.id);
+    if (match) return { product: match, redirect: true };
+  }
+  return null;
+}

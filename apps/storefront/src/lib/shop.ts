@@ -3,6 +3,8 @@ import 'server-only';
 import {
   createImageUrlResolver,
   createStorefrontApi,
+  findByHandle,
+  resolveProductHandle,
   slotForLocale,
   type CatalogCategory,
   type CatalogProduct,
@@ -124,6 +126,14 @@ export async function findProduct(
   handle: string,
 ): Promise<CatalogProduct | null> {
   const decoded = decodeURIComponent(handle);
-  const catalog = await getCatalog(slot);
-  return catalog.find((p) => p.handle === decoded || p.id === decoded || p.sku === decoded) ?? null;
+  const local = await getCatalog(slot);
+  const direct = findByHandle(local, decoded);
+  if (direct) return direct;
+  // A handle from another language (e.g. after the language switcher): map it by product id.
+  // The product page then redirects to the localized URL.
+  const { languages } = await getSettings();
+  const others = await Promise.all(
+    languages.filter((l) => l.slot !== slot).map((l) => getCatalog(l.slot)),
+  );
+  return resolveProductHandle(local, others, decoded)?.product ?? null;
 }

@@ -23,7 +23,7 @@ Every page lives under a locale prefix. Which locales exist depends on the shop'
 
 All links are built with the typed URL builders in `src/lib/routes.ts`, so URL changes stay in one place.
 
-**Product handle.** The handle in a product URL is the SKU, or else the short id. When the shop toggle `force_unique_product_names` is on, the slugified name is used instead. The slug after it is cosmetic: a wrong or old slug redirects (308) to the canonical URL. A category slug from another language also redirects (308) to the slug of the current language. Unknown products and categories return a real 404.
+**Product handle.** The handle in a product URL is the SKU, or else the short id. When the shop toggle `force_unique_product_names` is on, the slugified name is used instead. The slug after it is cosmetic: a wrong or old slug redirects (308) to the canonical URL. A product handle or category slug from another language (for example after the language switch) is matched by id and also redirects (308) to the URL of the current language. Unknown products and categories return a real 404.
 
 ## Data
 

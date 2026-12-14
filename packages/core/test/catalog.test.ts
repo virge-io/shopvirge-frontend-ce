@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { queryCatalog, tagFacet, searchScore } from '../src/catalog';
+import { queryCatalog, resolveProductHandle, searchScore, tagFacet } from '../src/catalog';
 import { catalogProduct } from './fixtures';
 
 const products = [
@@ -78,5 +78,29 @@ describe('queryCatalog', () => {
     expect(searchScore(catalogProduct({ name: 'Crème brûlée' }), 'creme')).toBeGreaterThan(0);
     expect(queryCatalog(products, { q: 'apple red' }).items.map((p) => p.id)).toEqual(['a']);
     expect(queryCatalog(products, { q: 'kiwi' }).total).toBe(0);
+  });
+});
+
+describe('resolveProductHandle', () => {
+  const en = [catalogProduct({ id: 'p1', handle: 'storm-jacket', slug: 'storm-jacket' })];
+  const nl = [catalogProduct({ id: 'p1', handle: 'stormjas', slug: 'stormjas' })];
+
+  it('finds a handle of the current language', () => {
+    expect(resolveProductHandle(nl, [en], 'stormjas')).toEqual({ product: nl[0], redirect: false });
+  });
+
+  it('maps a handle from another language to the localized product', () => {
+    expect(resolveProductHandle(nl, [en], 'storm-jacket')).toEqual({
+      product: nl[0],
+      redirect: true,
+    });
+  });
+
+  it('returns null when no language knows the handle', () => {
+    expect(resolveProductHandle(nl, [en], 'unknown')).toBeNull();
+  });
+
+  it('returns null when the product is not in the current language', () => {
+    expect(resolveProductHandle([], [en], 'storm-jacket')).toBeNull();
   });
 });

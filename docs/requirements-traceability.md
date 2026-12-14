@@ -42,7 +42,7 @@ Last updated: 2026-12-07.
 | SF-28 | Social sharing and previews         | Done    | `opengraph-image.tsx`, `share-buttons.tsx`                                                                              | Manual; not yet checked with an OG debugger                                                                                                                         |
 | SF-29 | Shareable URL state                 | Done    | nuqs, `sf/lib/search-params.ts`                                                                                         | e2e `catalog.spec.ts` (reloading a filtered URL)                                                                                                                    |
 | SF-30 | Customer theming                    | Done    | Tokens, presets, `sf/theme/theme.css` ([theming guide](guides/theming.md))                                              | Manual                                                                                                                                                              |
-| SF-31 | Storefront language switch          | Done    | `sf/components/layout/language-switcher.tsx`                                                                            | e2e `catalog.spec.ts`                                                                                                                                               |
+| SF-31 | Storefront language switch          | Done    | `sf/components/layout/language-switcher.tsx`; foreign product handles resolved by id (`resolveProductHandle`)           | Unit tests (different EN/NL handles); e2e `catalog.spec.ts` (product switch lands on the hreflang URL)                                                              |
 
 ## Back-office
 
