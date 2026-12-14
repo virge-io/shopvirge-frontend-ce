@@ -9,12 +9,12 @@ All backend reads in the storefront go through `apps/storefront/src/lib/shop.ts`
 - React `cache()`, so one request asks for the same data only once;
 - Next.js `unstable_cache` with **cache tags** and `revalidate: REVALIDATE_SECONDS` (default 300), so the data is shared across requests and visitors.
 
-| Loader                  | Backend data                                                                                         | Cache key          | Tags                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------------- | ------------------ | ----------------------- |
-| `getSettings()`         | Shop configuration: name, logo, banners, languages, texts, toggles, shipping, Stripe publishable key | `settings`         | `settings`              |
-| `getCategories(slot)`   | Categories of one language slot                                                                      | `categories`, slot | `categories`, `catalog` |
-| `getCatalog(slot)`      | All products of one language slot, with tags and attribute values                                    | `catalog`, slot    | `catalog`               |
-| `getFacets(categoryId)` | Attribute filters of a category                                                                      | `facets`, category | `catalog`               |
+| Loader                  | Backend data                                                                                               | Cache key                    | Tags                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------------------- |
+| `getSettings()`         | Shop configuration: name, logo, banners, languages, texts, toggles, shipping, Stripe publishable key       | `settings`                   | `settings`              |
+| `getCategories(slot)`   | Categories of one language slot                                                                            | `categories`, slot           | `categories`, `catalog` |
+| `getCatalog(slot)`      | All products of one language slot, with tags and attribute values (handles follow the unique-names toggle) | `catalog`, slot, handle mode | `catalog`, `settings`   |
+| `getFacets(categoryId)` | Attribute filters of a category                                                                            | `facets`, category           | `catalog`               |
 
 The tag names are defined once in `src/lib/cache-tags.ts`.
 

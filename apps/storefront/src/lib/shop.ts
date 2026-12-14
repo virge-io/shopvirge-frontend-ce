@@ -44,11 +44,12 @@ export const getCategories = cache((slot: LanguageSlot): Promise<CatalogCategory
 
 export const getCatalog = cache(async (slot: LanguageSlot): Promise<CatalogProduct[]> => {
   const { toggles } = await getSettings();
+  const forceUniqueProductNames = toggles.forceUniqueProductNames;
+  // Handles depend on the settings toggle: key on it, and expire with settings too.
   return unstable_cache(
-    () =>
-      storefrontApi().catalog(slot, { forceUniqueProductNames: toggles.forceUniqueProductNames }),
-    ['catalog', env.shopId, slot],
-    { tags: [CACHE_TAGS.catalog], revalidate: revalidate() },
+    () => storefrontApi().catalog(slot, { forceUniqueProductNames }),
+    ['catalog', env.shopId, slot, forceUniqueProductNames ? 'unique' : 'id'],
+    { tags: [CACHE_TAGS.catalog, CACHE_TAGS.settings], revalidate: revalidate() },
   )();
 });
 
