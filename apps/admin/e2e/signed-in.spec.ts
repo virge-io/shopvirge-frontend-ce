@@ -69,3 +69,60 @@ test('interface language switch', async ({ page }) => {
   await page.getByRole('menuitem', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
+
+test('create, edit, restore and delete a product', async ({ page }) => {
+  const name = `e2e product ${Date.now().toString(36)}`;
+  const heading = page.getByRole('heading', { level: 1 });
+
+  // Create
+  await page.goto('/products/new');
+  await page.getByLabel('Name').first().fill(name);
+  await page.getByLabel('Price', { exact: true }).fill('12.50');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page).toHaveURL(/\/products\/[0-9a-f-]{36}$/, { timeout: 15_000 });
+  await expect(heading).toHaveText(name);
+
+  // Edit
+  await page.getByLabel('Name').first().fill(`${name} edited`);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Changes saved')).toBeVisible();
+  await page.reload();
+  await expect(heading).toHaveText(`${name} edited`);
+
+  // Restore the first version (BF-27): the oldest revision is listed last.
+  await page.getByRole('button', { name: 'Restore' }).last().click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Restore' }).click();
+  await expect(page.getByText(/^Restored/)).toBeVisible();
+  await page.reload();
+  await expect(heading).toHaveText(name);
+
+  // Delete
+  await page.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+  await expect(page.getByText('Product moved to the trash')).toBeVisible();
+  await expect(page).toHaveURL(/\/products$/);
+});
+
+test('create a category, see its history and delete it', async ({ page }) => {
+  const name = `e2e category ${Date.now().toString(36)}`;
+  await page.goto('/categories');
+  await page.getByRole('button', { name: 'New category' }).first().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Name').first().fill(name);
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toBeHidden();
+
+  const row = page.getByRole('row').filter({ hasText: name });
+  await expect(row).toHaveCount(1);
+
+  await row.getByRole('button', { name: `History of ${name}` }).click();
+  const history = page.getByRole('dialog', { name: `History of ${name}` });
+  await expect(history.getByText('#1')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(history).toBeHidden();
+
+  await row.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+  await expect(page.getByText('Category moved to the trash')).toBeVisible();
+  await expect(row).toHaveCount(0);
+});
