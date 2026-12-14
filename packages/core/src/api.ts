@@ -83,6 +83,7 @@ import {
   toApiKey,
   toAttribute,
   toCatalogCategory,
+  toCatalogFacet,
   toCatalogProduct,
   toCategory,
   toMintedApiKey,
@@ -225,8 +226,14 @@ export interface StorefrontApi {
     slot: LanguageSlot,
     options?: { forceUniqueProductNames?: boolean },
   ): Promise<CatalogProduct[]>;
-  /** Attribute facets available within a category (optionally narrowed by selected options). */
-  facets(categoryId: string, selectedOptionIds?: string[]): Promise<CatalogFacet[]>;
+  /**
+   * Attribute facets available within a category, labelled in one language (optionally narrowed
+   * by selected options). Also used to label a product's attribute values.
+   */
+  facets(
+    categoryId: string,
+    options?: { slot?: LanguageSlot; selectedOptionIds?: string[] },
+  ): Promise<CatalogFacet[]>;
   /** Fresh product data for cart lines; falls back to main language per product. */
   cartProducts(slot: LanguageSlot, productIds: string[]): Promise<CatalogProduct[]>;
   quote(lines: CartLine[]): Promise<OrderQuote>;
@@ -270,7 +277,7 @@ export function createStorefrontApi(config: ShopApiConfig): StorefrontApi {
         );
     },
 
-    facets: async (categoryId, selectedOptionIds) => {
+    facets: async (categoryId, { slot = 'main', selectedOptionIds } = {}) => {
       const dto = await call(() =>
         getAvailableAttributesShopsShopIdCategoriesCategoryIdAvailableAttributesGet({
           shopId,
@@ -278,16 +285,7 @@ export function createStorefrontApi(config: ShopApiConfig): StorefrontApi {
           ...(selectedOptionIds?.length ? { optionId: selectedOptionIds } : {}),
         }),
       );
-      return dto
-        .map((a) => ({
-          id: a.id,
-          label: a.translation?.main_name || a.name,
-          unit: a.unit ?? null,
-          options: (a.options ?? [])
-            .filter((o) => o.product_count > 0)
-            .map((o) => ({ id: o.id, label: o.value_key, count: o.product_count })),
-        }))
-        .filter((f) => f.options.length > 0);
+      return dto.map((a) => toCatalogFacet(a, slot)).filter((f) => f.options.length > 0);
     },
 
     cartProducts: async (slot, productIds) => {

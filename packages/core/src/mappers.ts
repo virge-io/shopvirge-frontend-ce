@@ -6,6 +6,7 @@ import type {
   ApiKeyCreated,
   ApiKeyRead,
   AttributeWithOptionsSchema,
+  AvailableAttributeSchema,
   CategoryCreate,
   CategorySchema,
   ConfigurationV1_Output,
@@ -25,13 +26,14 @@ import type {
 } from '@shopvirge/shopvirge-client';
 
 import { imageKey } from './images';
-import { resolveLocale } from './languages';
+import { resolveLocale, translate } from './languages';
 import { isDiscountActive, round2, withVat } from './money';
 import { slugify } from './slug';
 import type {
   ApiKey,
   Attribute,
   CatalogCategory,
+  CatalogFacet,
   CatalogProduct,
   Category,
   CategoryInput,
@@ -500,4 +502,19 @@ export function toApiKey(dto: ApiKeyRead): ApiKey {
 
 export function toMintedApiKey(dto: ApiKeyCreated): MintedApiKey {
   return { ...toApiKey(dto), secret: dto.plaintext };
+}
+
+/**
+ * A category's attribute filter in one language. Only options used by at least one product are
+ * kept. Option values have no translations in the backend, so they show their value key.
+ */
+export function toCatalogFacet(dto: AvailableAttributeSchema, slot: LanguageSlot): CatalogFacet {
+  return {
+    id: dto.id,
+    label: translate(pickTranslations(dto.translation, 'name'), slot) || dto.name,
+    unit: dto.unit ?? null,
+    options: (dto.options ?? [])
+      .filter((o) => o.product_count > 0)
+      .map((o) => ({ id: o.id, label: o.value_key, count: o.product_count })),
+  };
 }

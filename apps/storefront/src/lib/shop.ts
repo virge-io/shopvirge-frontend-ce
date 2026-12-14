@@ -55,11 +55,12 @@ export const getCatalog = cache(async (slot: LanguageSlot): Promise<CatalogProdu
   )();
 });
 
-export const getFacets = cache((categoryId: string) =>
-  unstable_cache(() => storefrontApi().facets(categoryId), ['facets', env.shopId, categoryId], {
-    tags: [CACHE_TAGS.catalog],
-    revalidate: revalidate(),
-  })(),
+export const getFacets = cache((categoryId: string, slot: LanguageSlot) =>
+  unstable_cache(
+    () => storefrontApi().facets(categoryId, { slot }),
+    ['facets', env.shopId, categoryId, slot],
+    { tags: [CACHE_TAGS.catalog], revalidate: revalidate() },
+  )(),
 );
 
 export interface LocaleContext {

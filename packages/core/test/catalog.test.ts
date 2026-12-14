@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { queryCatalog, resolveProductHandle, searchScore, tagFacet } from '../src/catalog';
+import {
+  productAttributes,
+  queryCatalog,
+  resolveProductHandle,
+  searchScore,
+  tagFacet,
+} from '../src/catalog';
 import { catalogProduct } from './fixtures';
 
 const products = [
@@ -102,5 +108,32 @@ describe('resolveProductHandle', () => {
 
   it('returns null when the product is not in the current language', () => {
     expect(resolveProductHandle([], [en], 'storm-jacket')).toBeNull();
+  });
+});
+
+describe('productAttributes', () => {
+  const facets = [
+    {
+      id: 'size',
+      label: 'Maat',
+      unit: null,
+      options: [
+        { id: 's', label: 'S', count: 2 },
+        { id: 'm', label: 'M', count: 1 },
+      ],
+    },
+    { id: 'weight', label: 'Gewicht', unit: 'g', options: [{ id: 'w1', label: '350', count: 1 }] },
+    { id: 'colour', label: 'Kleur', unit: null, options: [{ id: 'red', label: 'Rood', count: 3 }] },
+  ];
+
+  it('labels the selected options per attribute, in facet order', () => {
+    expect(productAttributes({ attributeOptionIds: ['w1', 'm', 's', 'gone'] }, facets)).toEqual([
+      { id: 'size', label: 'Maat', unit: null, values: ['S', 'M'] },
+      { id: 'weight', label: 'Gewicht', unit: 'g', values: ['350'] },
+    ]);
+  });
+
+  it('is empty without assigned options', () => {
+    expect(productAttributes({ attributeOptionIds: [] }, facets)).toEqual([]);
   });
 });

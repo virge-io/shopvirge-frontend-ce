@@ -1,5 +1,5 @@
 import { slugify } from './slug';
-import type { CatalogProduct, CatalogQuery, CatalogSort, Page } from './types';
+import type { CatalogFacet, CatalogProduct, CatalogQuery, CatalogSort, Page } from './types';
 
 export const DEFAULT_PAGE_SIZE = 24;
 export const CATALOG_SORTS: readonly CatalogSort[] = [
@@ -150,4 +150,30 @@ export function resolveProductHandle(
     if (match) return { product: match, redirect: true };
   }
   return null;
+}
+
+export interface ProductAttribute {
+  id: string;
+  label: string;
+  unit: string | null;
+  values: string[];
+}
+
+/**
+ * Labels a product's attribute values (SF-07): its option ids resolved against the facets of its
+ * category, in facet order. Options that no facet knows are left out.
+ */
+export function productAttributes(
+  product: Pick<CatalogProduct, 'attributeOptionIds'>,
+  facets: readonly CatalogFacet[],
+): ProductAttribute[] {
+  const selected = new Set(product.attributeOptionIds);
+  return facets
+    .map((f) => ({
+      id: f.id,
+      label: f.label,
+      unit: f.unit,
+      values: f.options.filter((o) => selected.has(o.id)).map((o) => o.label),
+    }))
+    .filter((a) => a.values.length > 0);
 }

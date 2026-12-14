@@ -76,7 +76,7 @@ export async function CatalogView({
     (categoryIds.length === 1 ? categories.find((c) => c.id === categoryIds[0]) : undefined);
   const facets =
     facetCategory && settings.toggles.attributesForCategories
-      ? await getFacets(facetCategory.id).catch(() => [])
+      ? await getFacets(facetCategory.id, slot).catch(() => [])
       : [];
 
   const href = (page: number) =>

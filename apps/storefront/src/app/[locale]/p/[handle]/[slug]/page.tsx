@@ -1,4 +1,4 @@
-import type { CatalogProduct } from '@shopvirge-ce/core';
+import { productAttributes, type CatalogProduct } from '@shopvirge-ce/core';
 import { Badge } from '@shopvirge-ce/ui/components/badge';
 import {
   Breadcrumb,
@@ -26,6 +26,7 @@ import {
   findProduct,
   getCatalog,
   getCategories,
+  getFacets,
   getLocaleContext,
   getSettings,
   imageUrl,
@@ -82,12 +83,17 @@ export default async function ProductPage({ params }: Params) {
   if (slug !== product.slug || decodeURIComponent(handle) !== product.handle)
     permanentRedirect(routes.product(locale, product));
 
-  const [t, tn, catalog, categories] = await Promise.all([
+  const [t, tn, catalog, categories, facets] = await Promise.all([
     getTranslations('product'),
     getTranslations('nav'),
     getCatalog(slot),
     getCategories(slot),
+    // Attribute labels come from the category's facets; without them the section is left out.
+    product.categoryId && product.attributeOptionIds.length
+      ? getFacets(product.categoryId, slot).catch(() => [])
+      : [],
   ]);
+  const attributes = productAttributes(product, facets);
   const category = categories.find((c) => c.id === product.categoryId);
   const related = catalog
     .filter((p) => p.id !== product.id && p.categoryId === product.categoryId)
@@ -251,6 +257,25 @@ export default async function ProductPage({ params }: Params) {
                 {t('description')}
               </h2>
               <Markdown>{product.description}</Markdown>
+            </section>
+          ) : null}
+
+          {attributes.length ? (
+            <section aria-labelledby="specifications" className="space-y-2 border-t pt-6">
+              <h2 id="specifications" className="text-lg font-semibold">
+                {t('specifications')}
+              </h2>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
+                {attributes.map((a) => (
+                  <div key={a.id} className="contents">
+                    <dt className="text-muted-foreground">{a.label}</dt>
+                    <dd>
+                      {a.values.join(', ')}
+                      {a.unit ? ` ${a.unit}` : ''}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           ) : null}
 

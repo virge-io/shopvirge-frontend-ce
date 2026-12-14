@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { fromProductInput, toCatalogProduct, toProduct, toShopLanguages } from '../src/mappers';
+import {
+  fromProductInput,
+  toCatalogFacet,
+  toCatalogProduct,
+  toProduct,
+  toShopLanguages,
+} from '../src/mappers';
 import { productDto } from './fixtures';
 
 describe('toCatalogProduct', () => {
@@ -79,5 +85,32 @@ describe('product round trip', () => {
     expect(create.translation.alt1_name).toBe('Schoen');
     expect(create.translation.alt2_name).toBeNull();
     expect(create.image_1).toBe('shop/shoe.jpg');
+  });
+});
+
+describe('toCatalogFacet', () => {
+  const dto = {
+    id: 'size',
+    name: 'size',
+    unit: null,
+    translation: { main_name: 'Size', alt1_name: 'Maat', alt2_name: null },
+    options: [
+      { id: 's', value_key: 'S', product_count: 2 },
+      { id: 'xl', value_key: 'XL', product_count: 0 },
+    ],
+  };
+
+  it('labels the attribute in the requested language and drops unused options', () => {
+    expect(toCatalogFacet(dto, 'alt1')).toEqual({
+      id: 'size',
+      label: 'Maat',
+      unit: null,
+      options: [{ id: 's', label: 'S', count: 2 }],
+    });
+  });
+
+  it('falls back to the main name, then the key', () => {
+    expect(toCatalogFacet(dto, 'alt2').label).toBe('Size');
+    expect(toCatalogFacet({ ...dto, translation: null }, 'alt1').label).toBe('size');
   });
 });
