@@ -24,7 +24,7 @@ import { GitCompare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { LoadingRows } from '@/components/common/query-state';
+import { ErrorState, LoadingRows } from '@/components/common/query-state';
 import { qk } from '@/hooks/queries';
 import { useAdmin } from '@/lib/admin-context';
 
@@ -53,7 +53,15 @@ export function RevisionDiffDialog({
     enabled: open && Boolean(previous),
   });
   const loading = current.isPending || (Boolean(previous) && before.isPending);
-  const changes = current.data ? diffSnapshots(before.data?.data ?? null, current.data.data) : [];
+  // Never diff against a snapshot that failed to load: that would show a false "no changes"
+  // or treat every field as new.
+  const error = current.error ?? (previous ? before.error : null);
+  const retry = () => {
+    if (current.isError) void current.refetch();
+    if (previous && before.isError) void before.refetch();
+  };
+  const changes =
+    !error && current.data ? diffSnapshots(before.data?.data ?? null, current.data.data) : [];
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -70,7 +78,9 @@ export function RevisionDiffDialog({
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="max-h-[60vh]">
-          {loading ? (
+          {error ? (
+            <ErrorState error={error} onRetry={retry} />
+          ) : loading ? (
             <LoadingRows rows={4} />
           ) : changes.length === 0 ? (
             <p className="text-muted-foreground py-6 text-center text-sm">{t('noChanges')}</p>
