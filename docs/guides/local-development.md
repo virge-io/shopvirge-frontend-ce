@@ -74,7 +74,7 @@ pnpm e2e
 - **Back-office, `access`:** route protection and the backend proxy, no account needed.
 - **Back-office, `signed-in`:** every page, product filter, creating and deleting a tag, language switch. Skipped until you save a session: `pnpm --filter @shopvirge-ce/admin e2e:login` opens a browser, you sign in with Cognito, and the session (12 hours) is stored in `apps/admin/e2e/.auth/` (git-ignored). Each run leaves a deleted `e2e tag …` in the trash.
 
-CI (`.github/workflows/ci.yml`) runs format check, lint, typecheck, unit tests and builds, then starts the compose stack and runs the e2e tests. The signed-in tests are skipped there because CI has no Cognito account. Until backend PR #172 is merged, the e2e job builds the backend from its `feat/community-edition` branch; set the repository variable `BACKEND_REF` to change that.
+CI (`.github/workflows/ci.yml`) runs format check, lint, typecheck, unit tests and builds, then starts the compose stack and runs the e2e tests. The signed-in tests are skipped there because CI has no Cognito account. The e2e job builds the backend from a pinned commit (the head of backend PR #172 these tests ran against), because that PR's branch is deleted when it is merged. Set the repository variable `BACKEND_REF` to a branch, tag or full commit SHA to change it; after #172 is merged, `main` or a release tag.
 
 ## Working on the backend
 

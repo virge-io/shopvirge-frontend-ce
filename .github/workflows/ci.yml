@@ -34,8 +34,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      # Until virge-io/shopvirge-backend#172 is merged the stack needs its branch.
-      SHOPVIRGE_BACKEND_CONTEXT: https://github.com/virge-io/shopvirge-backend.git#${{ vars.BACKEND_REF || 'feat/community-edition' }}
+      # The backend is pinned to the commit these tests were run against (head of
+      # virge-io/shopvirge-backend#172), because its branch is deleted on merge. Override with the
+      # BACKEND_REF repository variable (a branch, tag or full commit SHA).
+      SHOPVIRGE_BACKEND_CONTEXT: https://github.com/virge-io/shopvirge-backend.git#${{ vars.BACKEND_REF || '773d93b2c59bb33a8235e8af64c08763527c64f3' }}
       # Optional Stripe test keys: the Stripe checkout e2e tests skip without them.
       STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_TEST_PUBLISHABLE_KEY }}
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
