@@ -28,6 +28,6 @@ export async function POST(request: NextRequest) {
   const requested = Array.isArray(body.tags)
     ? body.tags.filter((t): t is CacheTag => ALL_CACHE_TAGS.includes(t as CacheTag))
     : ALL_CACHE_TAGS;
-  for (const tag of requested) revalidateTag(tag, 'max');
+  for (const tag of requested) revalidateTag(tag, { expire: 0 });
   return NextResponse.json({ revalidated: requested, at: new Date().toISOString() });
 }
