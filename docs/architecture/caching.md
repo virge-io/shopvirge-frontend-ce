@@ -40,7 +40,7 @@ sequenceDiagram
 
 1. After a **successful** mutating request, the back-office proxy maps the method and path to cache tags (`tagsForMutation()` in `apps/admin/src/lib/revalidate.ts`).
 2. It posts them to the storefront's `POST /api/revalidate` with `Authorization: Bearer <REVALIDATE_SECRET>`. It uses `STOREFRONT_INTERNAL_URL` when set (in docker compose: `http://storefront:3001`), otherwise `STOREFRONT_URL`.
-3. The storefront checks the secret (constant-time comparison) and calls `revalidateTag(tag, 'max')` for each known tag. Cached data with those tags is marked stale: the next visitor still gets the cached page while it is regenerated in the background, and the visits after that see the change.
+3. The storefront checks the secret (constant-time comparison) and calls `revalidateTag(tag, { expire: 0 })` for each known tag. Cached data with those tags expires immediately: the next visit waits while the page is regenerated and already shows the change.
 
 | Back-office change                                       | Tags                    |
 | -------------------------------------------------------- | ----------------------- |
