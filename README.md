@@ -9,6 +9,8 @@ Both are Next.js apps in one pnpm monorepo. One `docker compose up` starts the c
 
 ## Quick start
 
+> **Already have a shop on hosted ShopVirge?** You only need the storefront: see [Your own storefront for a hosted shop](docs/guides/hosted-shop.md).
+
 Requirements: Docker with Compose v2. Clone [`shopvirge-backend`](https://github.com/virge-io/shopvirge-backend) next to this repository, or point `SHOPVIRGE_BACKEND_CONTEXT` at it.
 
 ```sh
@@ -94,7 +96,7 @@ docs/               architecture, decisions (ADRs), guides, requirements
 
 - [Architecture overview](docs/architecture/overview.md): the big picture, with links to every topic
 - [Architecture decisions](docs/adr/README.md)
-- Guides: [theming](docs/guides/theming.md), [configuration reference](docs/guides/configuration.md), [local development](docs/guides/local-development.md)
+- Guides: [your own storefront for a hosted shop](docs/guides/hosted-shop.md), [theming](docs/guides/theming.md), [configuration reference](docs/guides/configuration.md), [local development](docs/guides/local-development.md)
 - Requirements: [`docs/ShopVirge Requirements.xlsx`](docs/ShopVirge%20Requirements.xlsx) (source of truth) and [traceability](docs/requirements-traceability.md)
 
 ## Contributing
